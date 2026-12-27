@@ -43,6 +43,66 @@ jobs:
           npx cap add android
           npx cap sync android
 
+      - name: Apply YG-1 launcher icons to Android mipmap folders
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 - <<'PY'
+          from pathlib import Path
+          from PIL import Image, ImageDraw
+
+          src = Image.open("icons/icon-512.png").convert("RGBA")
+          res = Path("android/app/src/main/res")
+
+          # Square & round legacy icons (48, 72, 96, 144, 192)
+          sizes = {
+              "mipmap-mdpi": 48,
+              "mipmap-hdpi": 72,
+              "mipmap-xhdpi": 96,
+              "mipmap-xxhdpi": 144,
+              "mipmap-xxxhdpi": 192,
+          }
+          for folder, sz in sizes.items():
+              d = res / folder
+              d.mkdir(parents=True, exist_ok=True)
+              sq = src.resize((sz, sz), Image.LANCZOS)
+              sq.save(d / "ic_launcher.png", "PNG")
+
+              mask = Image.new("L", (sz, sz), 0)
+              ImageDraw.Draw(mask).ellipse((0, 0, sz - 1, sz - 1), fill=255)
+              rd = Image.new("RGBA", (sz, sz), (0, 0, 0, 0))
+              rd.paste(sq, (0, 0), mask)
+              rd.save(d / "ic_launcher_round.png", "PNG")
+
+          # Adaptive icon foregrounds with safe-zone padding so "YG-1" never clips
+          fg_sizes = {
+              "mipmap-mdpi": 108,
+              "mipmap-hdpi": 162,
+              "mipmap-xhdpi": 216,
+              "mipmap-xxhdpi": 324,
+              "mipmap-xxxhdpi": 432,
+          }
+          for folder, sz in fg_sizes.items():
+              d = res / folder
+              fg = Image.new("RGBA", (sz, sz), (217, 35, 46, 255))
+              inner = int(sz * 0.72)
+              scaled = src.resize((inner, inner), Image.LANCZOS)
+              pos = (sz - inner) // 2
+              fg.paste(scaled, (pos, pos), scaled)
+              fg.save(d / "ic_launcher_foreground.png", "PNG")
+
+          # Adaptive icon background color -> #d9232e
+          bg_xml = res / "values" / "ic_launcher_background.xml"
+          if bg_xml.exists():
+              bg_xml.write_text(
+                  '<?xml version="1.0" encoding="utf-8"?>\n'
+                  '<resources>\n'
+                  '    <color name="ic_launcher_background">#D9232E</color>\n'
+                  '</resources>\n',
+                  encoding="utf-8"
+              )
+          print("Applied YG-1 icons to all mipmap densities!")
+          PY
+
       - name: Build Debug APK
         run: |
           cd android
