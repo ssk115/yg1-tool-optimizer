@@ -1,0 +1,2241 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#1b2a4a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="YG-1 엔드밀">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+    <title>YG-1 엔드밀 최적화 솔루션</title>
+    <style>
+        :root {
+            --yg-navy: #1b2a4a;
+            --yg-navy-dark: #111c33;
+            --yg-red: #d9232e;
+            --yg-red-hover: #b81b25;
+            --bg: #f3f5f8;
+            --surface: #ffffff;
+            --surface-alt: #f8fafc;
+            --text: #1f2937;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --radius: 10px;
+            --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+            --iso-p: #1d4ed8;
+            --iso-m: #ca8a04;
+            --iso-k: #dc2626;
+            --iso-n: #16a34a;
+            --iso-s: #ea580c;
+            --iso-h: #475569;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .app {
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        .hub-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .hub-links {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hub-link {
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 7px;
+            color: var(--yg-navy);
+            background: #fff;
+            border: 1px solid var(--border);
+            transition: all 0.15s;
+        }
+
+        .hub-link:hover {
+            border-color: var(--yg-navy);
+            background: #eef2f7;
+        }
+
+        .hub-link.active {
+            background: var(--yg-navy);
+            color: #fff;
+            border-color: var(--yg-navy);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--yg-navy-dark) 0%, var(--yg-navy) 100%);
+            color: #fff;
+            border-radius: 14px;
+            padding: 22px 28px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            box-shadow: var(--shadow);
+            margin-bottom: 18px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-mark {
+            background: var(--yg-red);
+            color: #fff;
+            font-weight: 900;
+            font-size: 1.15rem;
+            letter-spacing: -0.04em;
+            padding: 8px 13px;
+            border-radius: 8px;
+            line-height: 1;
+            box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        .brand-text h1 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-text p {
+            font-size: 0.82rem;
+            color: #cbd5e1;
+            margin-top: 2px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 5px;
+            border-radius: 10px;
+        }
+
+        .tab-btn {
+            border: none;
+            background: transparent;
+            color: #e2e8f0;
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 9px 16px;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .tab-btn:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .tab-btn.active {
+            background: #fff;
+            color: var(--yg-navy);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .install-btn {
+            display: none;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            background: var(--yg-red);
+            color: #fff;
+            font-size: 0.84rem;
+            font-weight: 700;
+            padding: 9px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.15s;
+            white-space: nowrap;
+        }
+
+        .install-btn:hover {
+            background: var(--yg-red-hover);
+        }
+
+        .install-btn.visible {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 10px;
+                -webkit-tap-highlight-color: transparent;
+            }
+            .header {
+                padding: 16px;
+                gap: 12px;
+            }
+            .brand-text h1 {
+                font-size: 1.15rem;
+            }
+            .brand-text p {
+                font-size: 0.74rem;
+            }
+            .header-actions {
+                width: 100%;
+            }
+            .nav-tabs {
+                width: 100%;
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 4px;
+            }
+            .tab-btn {
+                padding: 9px 6px;
+                font-size: 0.76rem;
+                text-align: center;
+            }
+            .install-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            .card {
+                padding: 16px;
+            }
+            .btn-toggle {
+                padding: 11px 8px;
+                font-size: 0.84rem;
+            }
+        }
+
+        /* Panels */
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: var(--shadow);
+        }
+
+        .optimizer-grid {
+            display: grid;
+            grid-template-columns: 360px 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        @media (max-width: 920px) {
+            .optimizer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .section-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--yg-navy);
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.83rem;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 7px;
+        }
+
+        select,
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            background: #fff;
+            color: var(--text);
+            outline: none;
+            transition: border-color 0.15s;
+        }
+
+        select:focus,
+        input[type="text"]:focus,
+        input[type="number"]:focus {
+            border-color: var(--yg-navy);
+            box-shadow: 0 0 0 3px rgba(27, 42, 74, 0.1);
+        }
+
+        .btn-group {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 7px;
+        }
+
+        .btn-group.cols-3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .btn-group.cols-4 {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .btn-toggle {
+            padding: 9px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: var(--surface-alt);
+            color: #334155;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            text-align: center;
+        }
+
+        .btn-toggle:hover {
+            border-color: var(--yg-navy);
+            background: #eef2f7;
+        }
+
+        .btn-toggle.active {
+            background: var(--yg-navy);
+            color: #fff;
+            border-color: var(--yg-navy);
+        }
+
+        .btn-primary {
+            width: 100%;
+            margin-top: 6px;
+            padding: 13px 16px;
+            border: none;
+            border-radius: 9px;
+            background: var(--yg-red);
+            color: #fff;
+            font-size: 0.98rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.15s, transform 0.1s;
+        }
+
+        .btn-primary:hover {
+            background: var(--yg-red-hover);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.99);
+        }
+
+        /* Tool Image Preview (below button) */
+        .tool-preview-box {
+            margin-top: 16px;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--surface-alt);
+        }
+
+        .tool-preview-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .tool-preview-title {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--yg-navy);
+        }
+
+        .tool-preview-img-wrap {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 112px;
+        }
+
+        .tool-preview-img-wrap img {
+            max-width: 100%;
+            max-height: 110px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        .tool-preview-caption {
+            margin-top: 8px;
+            font-size: 0.8rem;
+            color: #334155;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .tool-preview-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin-top: 10px;
+        }
+
+        .tool-thumb-btn {
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            border-radius: 7px;
+            padding: 6px 4px;
+            cursor: pointer;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #475569;
+            text-align: center;
+            transition: all 0.15s ease;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .tool-thumb-btn:hover {
+            border-color: var(--yg-navy);
+            color: var(--yg-navy);
+        }
+
+        .tool-thumb-btn.active {
+            background: var(--yg-navy);
+            border-color: var(--yg-navy);
+            color: #fff;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .badge-iso-P { background: #dbeafe; color: #1e40af; }
+        .badge-iso-M { background: #fef9c3; color: #854d0e; }
+        .badge-iso-K { background: #fee2e2; color: #991b1b; }
+        .badge-iso-N { background: #dcfce7; color: #166534; }
+        .badge-iso-S { background: #ffedd5; color: #9a3412; }
+        .badge-iso-H { background: #e2e8f0; color: #334155; }
+        .badge-page { background: #f1f5f9; color: var(--yg-navy); border: 1px solid #cbd5e1; }
+        .page-link {
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.15s, color 0.15s, border-color 0.15s;
+        }
+        .page-link:hover {
+            background: var(--yg-navy);
+            color: #fff;
+            border-color: var(--yg-navy);
+        }
+        .badge-series { background: var(--yg-navy); color: #fff; }
+        .badge-shape { background: #eef2ff; color: #3730a3; }
+
+        /* Result Area */
+        .summary-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 11px 14px;
+            margin-bottom: 16px;
+            font-size: 0.85rem;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 600px) {
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .metric-box {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 12px 14px;
+            text-align: center;
+        }
+
+        .metric-box.primary {
+            background: #fff5f5;
+            border-color: #fecaca;
+        }
+
+        .metric-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .metric-val {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--yg-navy);
+            margin-top: 2px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .metric-box.primary .metric-val {
+            color: var(--yg-red);
+        }
+
+        .metric-sub {
+            font-size: 0.73rem;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .note-box {
+            background: #f8fafc;
+            border-left: 4px solid var(--yg-navy);
+            padding: 10px 14px;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.81rem;
+            color: #475569;
+            margin-bottom: 18px;
+        }
+
+        .tool-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 720px) {
+            .tool-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .tool-card {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+        }
+
+        .tool-card.selected {
+            border-color: var(--yg-navy);
+            box-shadow: 0 0 0 2px rgba(27, 42, 74, 0.14);
+        }
+
+        .tool-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .tool-code {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--yg-navy);
+        }
+
+        .tool-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .tool-meta {
+            font-size: 0.78rem;
+            color: var(--muted);
+            display: grid;
+            gap: 3px;
+            margin-top: auto;
+            padding-top: 8px;
+            border-top: 1px dashed var(--border);
+        }
+
+        .tool-fit {
+            font-size: 0.76rem;
+            color: #0f766e;
+            background: #f0fdfa;
+            border: 1px solid #ccfbf1;
+            border-radius: 6px;
+            padding: 5px 8px;
+        }
+
+        /* Live Fine-tune Calculator */
+        .calc-box {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        @media (max-width: 600px) {
+            .calc-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .calc-field label {
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--muted);
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .calc-field input {
+            padding: 7px 9px;
+            font-size: 0.88rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .calc-output {
+            margin-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 0.84rem;
+            color: #334155;
+        }
+
+        /* Index Table */
+        .filter-bar {
+            display: grid;
+            grid-template-columns: 1fr 200px 150px auto;
+            gap: 10px;
+            margin-bottom: 14px;
+            align-items: center;
+        }
+
+        @media (max-width: 820px) {
+            .filter-bar {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .count-pill {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--yg-navy);
+            background: #e2e8f0;
+            padding: 8px 12px;
+            border-radius: 8px;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.84rem;
+        }
+
+        thead {
+            background: var(--yg-navy);
+            color: #fff;
+        }
+
+        th {
+            text-align: left;
+            padding: 10px 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 9px 12px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .td-mono {
+            font-family: "Consolas", "SFMono-Regular", monospace;
+            font-weight: 700;
+            color: var(--yg-navy);
+            white-space: nowrap;
+        }
+
+        .td-center {
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .empty-row {
+            text-align: center;
+            color: var(--muted);
+            padding: 28px;
+        }
+
+        .td-thumb {
+            width: 150px;
+            min-width: 130px;
+            text-align: center;
+            padding: 6px 8px;
+        }
+
+        .index-thumb {
+            max-width: 136px;
+            max-height: 36px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* ISO Table */
+        .iso-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        @media (max-width: 820px) {
+            .iso-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .iso-card {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px;
+            background: #fff;
+        }
+
+        .iso-card h3 {
+            font-size: 0.92rem;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .iso-card p {
+            font-size: 0.8rem;
+            color: #475569;
+            margin-bottom: 4px;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 0.78rem;
+            color: var(--muted);
+            margin-top: 18px;
+        }
+    </style>
+</head>
+<body>
+<div class="app">
+    <nav class="hub-bar" aria-label="공구 솔루션 이동">
+        <div class="hub-links">
+            <a class="hub-link" href="index.html">← 공구 최적화 목차</a>
+            <a class="hub-link active" href="엔드밀 최적화 솔루션.html">엔드밀</a>
+            <a class="hub-link" href="탭 최적화 솔루션.html">탭 (TAP)</a>
+        </div>
+        <span style="font-size:0.78rem; color:#64748b; font-weight:600;">공구 최적화 솔루션 · ENDMILL 모듈</span>
+    </nav>
+    <header class="header">
+        <div class="brand">
+            <div class="brand-mark">YG-1</div>
+            <div class="brand-text">
+                <h1>엔드밀 최적화 솔루션</h1>
+                <p>기준 데이터: yg_end.pdf (YG-1 엔드밀 종합 카탈로그 736p · p.9~20 인덱스 / p.96·262·431·449~450·492~493·505~506 절삭조건)</p>
+            </div>
+        </div>
+        <div class="header-actions">
+            <nav class="nav-tabs" aria-label="메인 메뉴">
+                <button class="tab-btn active" data-tab="optimizer">절삭조건 · 공구 추천</button>
+                <button class="tab-btn" data-tab="index">카탈로그 전체 인덱스</button>
+                <button class="tab-btn" data-tab="iso">ISO 피삭재 · 기술자료</button>
+            </nav>
+            <button type="button" class="install-btn" id="install-btn">앱 설치</button>
+        </div>
+    </header>
+
+    <!-- Tab 1: Optimizer -->
+    <section class="tab-panel active" id="tab-optimizer">
+        <div class="optimizer-grid">
+            <div class="card">
+                <div class="section-title">가공 조건 설정</div>
+
+                <div class="form-group">
+                    <label for="material">가공 소재 (ISO 그룹 기준, p.732)</label>
+                    <select id="material">
+                        <option value="S45C">[P] S45C · 탄소강 (~HRc30)</option>
+                        <option value="SCM440">[P] SCM440 · 합금강 (HRc30~40)</option>
+                        <option value="HRC55">[H] SK3 · 고경도강 / 열처리강 (HRc55~65)</option>
+                        <option value="SUS304">[M] SUS304 · 스테인리스강 300계</option>
+                        <option value="SUS420">[M] SUS420 · 스테인리스강 400계</option>
+                        <option value="FCD">[K] FC / FCD · 주철</option>
+                        <option value="AL6061">[N] AL6061 · 알루미늄 비철금속</option>
+                        <option value="ADC12">[N] ADC12 · 알루미늄 주조 합금</option>
+                        <option value="TITAN">[S] TiAl6V4 · 티타늄 합금</option>
+                        <option value="INCONEL">[S] Inconel 718 · 내열합금</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>가공 방법</label>
+                    <div class="btn-group" id="method-group">
+                        <button type="button" class="btn-toggle active" data-value="슬로팅">홈가공 (슬로팅)</button>
+                        <button type="button" class="btn-toggle" data-value="사이드컷팅">측면가공 (사이드)</button>
+                        <button type="button" class="btn-toggle" data-value="평면">평면가공</button>
+                        <button type="button" class="btn-toggle" data-value="곡면">곡면가공 (볼)</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>가공 시점</label>
+                    <div class="btn-group cols-3" id="stage-group">
+                        <button type="button" class="btn-toggle active" data-value="황삭">황삭</button>
+                        <button type="button" class="btn-toggle" data-value="중삭">중삭</button>
+                        <button type="button" class="btn-toggle" data-value="정삭">정삭</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>공구 인선직경 D1 (mm)</label>
+                    <div class="btn-group cols-4" id="diameter-group">
+                        <button type="button" class="btn-toggle" data-value="4">Ø4</button>
+                        <button type="button" class="btn-toggle" data-value="6">Ø6</button>
+                        <button type="button" class="btn-toggle" data-value="8">Ø8</button>
+                        <button type="button" class="btn-toggle active" data-value="10">Ø10</button>
+                        <button type="button" class="btn-toggle" data-value="12">Ø12</button>
+                        <button type="button" class="btn-toggle" data-value="16">Ø16</button>
+                        <button type="button" class="btn-toggle" data-value="20">Ø20</button>
+                    </div>
+                </div>
+
+                <button type="button" class="btn-primary" id="recommend-btn">최적 조건 · 추천 공구 확인</button>
+
+                <div class="tool-preview-box" id="tool-preview-box">
+                    <div class="tool-preview-header">
+                        <span class="tool-preview-title">추천 공구 이미지</span>
+                        <span class="badge badge-page" id="preview-page-wrap">-</span>
+                    </div>
+                    <div class="tool-preview-img-wrap">
+                        <img id="preview-tool-img" src="tool_images/GMI48.png" alt="추천 공구 이미지">
+                    </div>
+                    <div class="tool-preview-caption">
+                        <strong id="preview-tool-code">GMI48</strong>
+                        <span id="preview-tool-name" style="color:#64748b; text-align:right;">-</span>
+                    </div>
+                    <div class="tool-preview-tabs" id="preview-tool-tabs"></div>
+                </div>
+            </div>
+
+            <div class="card" id="result-panel">
+                <div class="section-title">
+                    <span>추천 결과</span>
+                    <span class="badge badge-page" id="result-ref">yg_end.pdf 참조</span>
+                </div>
+                <div id="result-content"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tab 2: Catalog Index -->
+    <section class="tab-panel" id="tab-index">
+        <div class="card">
+            <div class="section-title">
+                <span>YG-1 엔드밀 전체 인덱스 (yg_end.pdf p.9~20)</span>
+                <span class="badge badge-page">총 185개 시리즈 수록</span>
+            </div>
+
+            <div class="filter-bar">
+                <input type="text" id="index-search" placeholder="시리즈 코드(예: GMI48, GNX98), 품명, 제품군 검색...">
+                <select id="index-family">
+                    <option value="">전체 제품군</option>
+                </select>
+                <select id="index-shape">
+                    <option value="">전체 형상</option>
+                </select>
+                <div class="count-pill" id="index-count">0건</div>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>제품군</th>
+                            <th>형상</th>
+                            <th class="td-center">날수</th>
+                            <th>시리즈</th>
+                            <th>품명</th>
+                            <th class="td-center">제품</th>
+                            <th class="td-center">제원 (mm)</th>
+                            <th class="td-center">페이지</th>
+                        </tr>
+                    </thead>
+                    <tbody id="index-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tab 3: ISO Material Groups & Technical Data -->
+    <section class="tab-panel" id="tab-iso">
+        <div class="card">
+            <div class="section-title">
+                <span>ISO 피삭재 그룹 (yg_end.pdf p.732)</span>
+                <a class="badge badge-page page-link" href="yg_end.pdf#page=732" target="_blank" rel="noopener" title="yg_end.pdf 732페이지(ISO 피삭재 그룹) 열기">기술자료 p.730~733 ↗</a>
+            </div>
+
+            <div class="iso-grid">
+                <div class="iso-card">
+                    <h3><span class="badge badge-iso-P">P</span> 강 (Steel)</h3>
+                    <p><strong>탄소강:</strong> S15C, S45C, C45, SK5 (~HRc32)</p>
+                    <p><strong>합금강:</strong> SCM440, 42CrMo4, 410 (HRc10~38)</p>
+                    <p><strong>금형강:</strong> SKD, D2, SKH, SUH (HRc15~35)</p>
+                    <p><strong>추천 라인:</strong> V7 PLUS, 4G MILLS, X-POWER S</p>
+                </div>
+                <div class="iso-card">
+                    <h3><span class="badge badge-iso-M">M</span> 스테인리스강</h3>
+                    <p><strong>페라이트/마르텐사이트:</strong> SUS420, X40Cr13</p>
+                    <p><strong>오스테나이트:</strong> SUS304, SUS316, X5CrNiMo</p>
+                    <p><strong>특성:</strong> 가공 경화 및 융착 주의</p>
+                    <p><strong>추천 라인:</strong> SUS-CUT, SUS-PLUS, V7 PLUS</p>
+                </div>
+                <div class="iso-card">
+                    <h3><span class="badge badge-iso-K">K</span> 주철 (Cast Iron)</h3>
+                    <p><strong>회주철:</strong> FC, GG, EN-GJL-250</p>
+                    <p><strong>구상흑연주철:</strong> FCD, GGG, EN-GJS-500-7</p>
+                    <p><strong>가단주철:</strong> FCMW, FCMP, GTS</p>
+                    <p><strong>추천 라인:</strong> V7 PLUS, TitaNox Power, 4G MILLS</p>
+                </div>
+                <div class="iso-card">
+                    <h3><span class="badge badge-iso-N">N</span> 비철금속</h3>
+                    <p><strong>알루미늄 단조:</strong> AL6061, SAE1000, SAE7050</p>
+                    <p><strong>알루미늄 주조:</strong> ADC12, C4BS, G-AlSi12</p>
+                    <p><strong>구리/복합재:</strong> 황동(CuZn), 동합금, CFRP</p>
+                    <p><strong>추천 라인:</strong> ALU-CUT HPC, ALU-CUT, ALU-PLUS</p>
+                </div>
+                <div class="iso-card">
+                    <h3><span class="badge badge-iso-S">S</span> 난삭재 · 내열합금</h3>
+                    <p><strong>내열합금:</strong> Inconel 718, NiCu30Al, Fe/Ni계</p>
+                    <p><strong>티타늄:</strong> Pure Ti, TiAl6V4 (Alpha+Beta)</p>
+                    <p><strong>특성:</strong> 낮은 열전도율, 낮은 Vc 권장</p>
+                    <p><strong>추천 라인:</strong> TitaNox Power, Super Alloy, V7 PLUS</p>
+                </div>
+                <div class="iso-card">
+                    <h3><span class="badge badge-iso-H">H</span> 고경도강</h3>
+                    <p><strong>열처리강:</strong> SK3, HRc55~60 이상</p>
+                    <p><strong>냉경/열처리 주철:</strong> HRc42~55</p>
+                    <p><strong>특성:</strong> 소절삭(저 Ap·Ae), 고속·건식 가공</p>
+                    <p><strong>추천 라인:</strong> E·FORCE, X5070 S, CBN</p>
+                </div>
+            </div>
+
+            <div class="section-title" style="margin-top: 22px;">기술자료 페이지 안내</div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>카탈로그 항목</th>
+                            <th>주요 내용</th>
+                            <th class="td-center">페이지</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>엔드밀 각 부위별 명칭</strong></td>
+                            <td>인선직경(D1), 날길이(L1), 온길이(L2), 생크직경(D2), 넥길이 명칭</td>
+                            <td class="td-center"><a class="badge badge-page page-link" href="yg_end.pdf#page=730" target="_blank" rel="noopener" title="yg_end.pdf 730페이지 열기">p.730 ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>엔드밀 날부의 형상과 특징</strong></td>
+                            <td>샤프엣지, 챔퍼, 터치, 센터컷, 비틀림 각도별 특성</td>
+                            <td class="td-center"><a class="badge badge-page page-link" href="yg_end.pdf#page=731" target="_blank" rel="noopener" title="yg_end.pdf 731페이지 열기">p.731 ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>ISO 피삭재 그룹</strong></td>
+                            <td>P / M / K / N / S / H 그룹 및 VDI 1~41 경도·소재 분류표</td>
+                            <td class="td-center"><a class="badge badge-page page-link" href="yg_end.pdf#page=732" target="_blank" rel="noopener" title="yg_end.pdf 732페이지 열기">p.732 ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>엔드밀 사용상 문제점과 대책</strong></td>
+                            <td>채터링, 치핑, 파손, 조도 불량, 이상 마모 원인 및 개선 방안</td>
+                            <td class="td-center"><a class="badge badge-page page-link" href="yg_end.pdf#page=733" target="_blank" rel="noopener" title="yg_end.pdf 733페이지 열기">p.733 ↗</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        ※ 추천 절삭조건은 YG-1 엔드밀 종합 카탈로그(<code>yg_end.pdf</code>)의 표준 조건을 기준으로 하며, 실제 장비 강성·홀더 돌출 길이·절삭유 공급 상태에 따라 조정하여 사용하세요.
+    </footer>
+</div>
+
+<script>
+// 1. Complete YG-1 Endmill Catalog Index (verified directly from yg_end.pdf p.9~20)
+// Format: [family, shape, flutes, series, name, minD, maxD, page]
+const CATALOG_INDEX = [
+    // E·FORCE (p.9)
+    ["E·FORCE", "볼", "2", "GNX98", "2날 볼", "0.1", "20.0", 25],
+    ["E·FORCE", "볼", "2", "GNX46", "2날 롱넥 볼", "0.1", "12.0", 28],
+    ["E·FORCE", "볼", "2", "GNX46", "2날 롱넥 볼(6mm 생크)", "0.5", "2.5", 34],
+    ["E·FORCE", "래디우스", "2", "GNX99", "2날 래디우스", "0.2", "20.0", 36],
+    ["E·FORCE", "래디우스", "2", "GNX61", "2날 롱넥 래디우스", "0.2", "20.0", 41],
+    ["E·FORCE", "래디우스", "4", "GNX01", "4날 래디우스", "1.0", "20.0", 56],
+    ["E·FORCE", "래디우스", "4", "GNX64", "4날 롱넥 래디우스", "1.0", "20.0", 61],
+    ["E·FORCE", "래디우스", "4", "GNX67", "4날 45° 헬릭스 래디우스", "1.0", "12.0", 73],
+    ["E·FORCE", "래디우스", "4", "GNX66", "4날 고이송용 래디우스", "1.0", "20.0", 75],
+    ["E·FORCE", "스퀘어", "2", "GNX35", "2날 스퀘어", "0.1", "20.0", 77],
+    ["E·FORCE", "스퀘어", "2", "GNX45", "2날 롱넥 스퀘어", "0.1", "12.0", 81],
+    ["E·FORCE", "스퀘어", "4", "GNX36", "4날 스퀘어", "0.5", "25.0", 87],
+    ["E·FORCE", "스퀘어", "4", "GNX73", "4날 롱넥 스퀘어", "0.6", "12.0", 90],
+    ["E·FORCE", "스퀘어", "4", "GNX74", "4날 45° 헬릭스 스퀘어", "1.0", "12.0", 94],
+    ["E·FORCE", "스퀘어", "3~6", "GNX75", "3~6날 45° 헬릭스 스퀘어", "1.0", "25.0", 95],
+
+    // 4G MILLS (p.9~10)
+    ["4G MILLS", "볼", "2", "SEMD98", "2날 볼", "0.1", "25.0", 119],
+    ["4G MILLS", "볼", "2", "SEMD98", "2날 볼(고정밀)", "0.1", "12.0", 123],
+    ["4G MILLS", "볼", "2", "SEM846", "2날 롱넥 볼", "0.1", "12.0", 124],
+    ["4G MILLS", "볼", "2", "SEM846", "2날 롱넥 볼(6mm 생크)", "0.5", "2.0", 131],
+    ["4G MILLS", "볼", "2", "SEME56", "2날 테이퍼 넥 볼", "0.1", "12.0", 133],
+    ["4G MILLS", "볼", "2", "SEME57", "2날 MMC 볼", "3.0", "12.0", 145],
+    ["4G MILLS", "볼", "2", "SEME58", "2날 스트레이트 볼", "3.0", "20.0", 146],
+    ["4G MILLS", "볼", "3", "SEME59", "3날 고이송용 볼", "1.0", "12.0", 147],
+    ["4G MILLS", "볼", "4", "SEME60", "4날 고이송용 볼", "1.0", "12.0", 148],
+    ["4G MILLS", "래디우스", "2", "SEMD99", "2날 래디우스", "0.2", "20.0", 149],
+    ["4G MILLS", "래디우스", "2", "SEME61", "2날 롱넥 래디우스", "0.2", "20.0", 154],
+    ["4G MILLS", "래디우스", "2", "SEME62", "2날 테이퍼 넥 래디우스", "0.2", "4.0", 167],
+    ["4G MILLS", "래디우스", "3", "SEME63", "3날 고이송용 래디우스(더블코너)", "6.0", "20.0", 177],
+    ["4G MILLS", "래디우스", "4", "SEME01", "4날 래디우스", "1.0", "20.0", 178],
+    ["4G MILLS", "래디우스", "4", "SEME64", "4날 롱넥 래디우스", "1.0", "20.0", 183],
+    ["4G MILLS", "래디우스", "4", "SEME65", "4날 테이퍼 넥 래디우스", "1.0", "4.0", 193],
+    ["4G MILLS", "래디우스", "4", "SEME66", "4날 고이송용 래디우스", "1.0", "20.0", 201],
+    ["4G MILLS", "래디우스", "4", "SEME67", "4날 다기능용 래디우스", "3.0", "20.0", 203],
+    ["4G MILLS", "래디우스", "4", "SEME67", "4날 다기능용 롱넥 래디우스", "6.0", "12.0", 205],
+    ["4G MILLS", "래디우스", "6", "SEME68", "6날 45° 헬릭스 래디우스", "6.0", "20.0", 206],
+    ["4G MILLS", "스퀘어", "2", "SEME35", "2날 스퀘어", "0.03", "25.0", 207],
+    ["4G MILLS", "스퀘어", "2", "SEME35", "2날 스퀘어(4mm 생크)", "1.0", "4.0", 209],
+    ["4G MILLS", "스퀘어", "2", "SEME35", "2날 스퀘어(3mm 생크)", "0.1", "3.0", 210],
+    ["4G MILLS", "스퀘어", "2", "SEME69", "2날 강력절삭용 스퀘어", "0.1", "20.0", 211],
+    ["4G MILLS", "스퀘어", "2", "SEME70", "2날 롱 스퀘어", "1.0", "25.0", 214],
+    ["4G MILLS", "스퀘어", "2", "SEM845", "2날 롱넥 스퀘어", "0.1", "12.0", 218],
+    ["4G MILLS", "스퀘어", "4", "SEME36", "4날 스퀘어", "0.8", "25.0", 224],
+    ["4G MILLS", "스퀘어", "4", "SEME71", "4날 강력절삭용 스퀘어", "1.0", "20.0", 226],
+    ["4G MILLS", "스퀘어", "4", "SEME72", "4날 롱 스퀘어", "1.0", "25.0", 228],
+    ["4G MILLS", "스퀘어", "4", "SEME73", "4날 롱넥 스퀘어", "1.0", "12.0", 232],
+    ["4G MILLS", "스퀘어", "4", "SEME74", "4날 45° 헬릭스 스퀘어", "1.0", "20.0", 236],
+    ["4G MILLS", "스퀘어", "6", "SEME75", "6날 45° 헬릭스 스퀘어", "6.0", "20.0", 238],
+    ["4G MILLS", "라핑", "3~5", "SG9E76", "3~5날 라핑(챔퍼 타입)", "3.0", "25.0", 239],
+    ["4G MILLS", "라핑", "3~5", "SG9E77", "3~5날 X-SPEED 라핑", "3.0", "25.0", 240],
+    ["4G MILLS", "테이퍼", "2", "SEME79", "2날 테이퍼 볼", "0.3", "2.0", 241],
+    ["4G MILLS", "테이퍼", "4", "SEME82", "4날 테이퍼 래디우스", "0.7", "2.5", 243],
+    ["4G MILLS", "테이퍼", "2", "SEME78", "2날 테이퍼 스퀘어", "0.3", "10.0", 251],
+    ["4G MILLS", "테이퍼", "4", "SEME81", "4날 테이퍼 스퀘어", "3.0", "10.0", 255],
+    ["4G MILLS", "테이퍼", "4", "SEME95", "4날 테이퍼 리브 스퀘어", "0.7", "2.5", 257],
+
+    // X5070 S (p.11)
+    ["X5070 S", "볼", "2", "SG8A38", "2날 볼", "0.1", "12.0", 307],
+    ["X5070 S", "볼", "2", "SG8A46", "2날 롱넥 볼", "0.1", "12.0", 308],
+    ["X5070 S", "래디우스", "2", "SG8A36", "2날 래디우스", "0.4", "12.0", 312],
+    ["X5070 S", "래디우스", "2", "SG8A60", "2날 롱넥 래디우스", "0.4", "12.0", 315],
+    ["X5070 S", "래디우스", "4", "SG8A37", "4날 래디우스", "1.0", "12.0", 321],
+    ["X5070 S", "래디우스", "4", "SG8A47", "4날 롱넥 래디우스", "1.0", "12.0", 323],
+    ["X5070 S", "스퀘어", "2", "SG8A01", "2날 스퀘어", "0.1", "12.0", 326],
+    ["X5070 S", "스퀘어", "2", "SG8A45", "2날 롱넥 스퀘어", "0.1", "12.0", 328],
+    ["X5070 S", "스퀘어", "4", "SG8A02", "4날 스퀘어", "1.0", "12.0", 332],
+    ["X5070 S", "스퀘어", "4", "SG8B89", "4날 롱넥 스퀘어", "1.0", "12.0", 333],
+    ["X5070 S", "스퀘어", "3~6", "SG8B91", "3~6날 45° 헬릭스 스퀘어", "1.0", "12.0", 335],
+
+    // CBN (p.11)
+    ["CBN", "볼", "2", "ESE93", "2날 볼(정밀급/고정밀급)", "0.2", "3.0", 349],
+    ["CBN", "래디우스", "2", "ESE94", "2날 래디우스(정밀급/고정밀급)", "0.2", "3.0", 351],
+
+    // G-CUT (p.12)
+    ["G-CUT", "볼", "2", "EIE21", "2날 볼", "0.1", "20.0", 363],
+    ["G-CUT", "볼", "4", "EIE22", "4날 볼", "1.0", "20.0", 366],
+    ["G-CUT", "볼", "2", "EIE23", "2날 롱넥 볼", "1.0", "12.0", 368],
+    ["G-CUT", "볼", "2", "EIE38", "2날 테이퍼 넥 볼", "1.0", "12.0", 370],
+    ["G-CUT", "래디우스", "4", "EIE24", "4날 래디우스", "3.0", "20.0", 372],
+    ["G-CUT", "스퀘어", "2", "EIE25", "2날 스퀘어", "0.1", "12.0", 373],
+    ["G-CUT", "스퀘어", "4", "EIE26", "4날 스퀘어", "2.0", "20.0", 375],
+    ["G-CUT", "스퀘어", "6", "EIE27", "6날 스퀘어", "6.0", "20.0", 376],
+    ["G-CUT", "스퀘어", "2", "EIE37", "2날 롱넥 스퀘어", "0.5", "12.0", 377],
+
+    // X-POWER S (p.12)
+    ["X-POWER S", "볼", "2", "SEM813", "2날 볼", "0.1", "25.0", 383],
+    ["X-POWER S", "볼", "2", "SEM838", "2날 롱 생크 볼", "1.0", "25.0", 385],
+    ["X-POWER S", "래디우스", "2", "SEM818", "2날 래디우스", "1.0", "20.0", 386],
+    ["X-POWER S", "래디우스", "4", "SEM819", "4날 래디우스", "3.0", "20.0", 389],
+    ["X-POWER S", "스퀘어", "2", "SEM810", "2날 스퀘어", "0.1", "25.0", 391],
+    ["X-POWER S", "스퀘어", "2", "SEM816", "2날 롱 스퀘어", "1.0", "25.0", 395],
+    ["X-POWER S", "스퀘어", "4", "SEM811", "4날 스퀘어", "1.0", "25.0", 397],
+    ["X-POWER S", "스퀘어", "4", "SEM817", "4날 롱 스퀘어", "2.0", "25.0", 399],
+    ["X-POWER S", "스퀘어", "6&8", "SEM812", "6&8날 45° 헬릭스 스퀘어", "6.0", "25.0", 401],
+    ["X-POWER S", "라핑", "3~5", "SEM814", "3~5날 라핑(챔퍼 타입)", "3.0", "25.0", 402],
+
+    // SUS-CUT (p.13)
+    ["SUS-CUT", "볼", "4", "EMD88", "4날 볼", "3.0", "20.0", 417],
+    ["SUS-CUT", "래디우스", "4", "EMD83", "4날 래디우스", "1.0", "20.0", 418],
+    ["SUS-CUT", "스퀘어", "2", "EMD81", "2날 스퀘어", "1.0", "20.0", 420],
+    ["SUS-CUT", "스퀘어", "3", "EHD84", "3날 스퀘어(챔퍼 타입)", "1.0", "20.0", 421],
+    ["SUS-CUT", "스퀘어", "4", "EMD82", "4날 스퀘어", "1.0", "20.0", 422],
+    ["SUS-CUT", "스퀘어", "4", "GMI47", "4날 롱 스퀘어", "1.0", "20.0", 424],
+    ["SUS-CUT", "스퀘어", "4", "GMI41", "4날 45° 헬릭스 스퀘어(복합선반 활용)", "1.0", "20.0", 426],
+    ["SUS-CUT", "스퀘어", "4", "GMH42", "4날 롱넥 스퀘어", "1.0", "20.0", 427],
+    ["SUS-CUT", "스퀘어", "6", "EHD85", "6날 스퀘어", "6.0", "20.0", 428],
+    ["SUS-CUT", "라핑", "3~5", "EMD92", "3~5날 라핑", "3.0", "20.0", 429],
+    ["SUS-CUT", "라핑", "5", "EHD87", "5날 TN라핑", "6.0", "20.0", 430],
+
+    // ALU-CUT HPC (p.13)
+    ["ALU-CUT HPC", "스퀘어", "3", "E5I44 / JAI44", "3날 스퀘어", "1.0", "25.0", 443],
+    ["ALU-CUT HPC", "래디우스", "3", "E5I45 / JAI45", "3날 래디우스", "1.0", "25.0", 444],
+    ["ALU-CUT HPC", "래디우스", "3", "E5I46 / JAI46", "3날 칩브레이커", "3.0", "20.0", 447],
+    ["ALU-CUT HPC", "스퀘어", "4", "E5I49 / JAI49", "4날 스퀘어", "6.0", "16.0", 448],
+
+    // ALU-CUT (p.13)
+    ["ALU-CUT", "래디우스", "3", "E5D72 / GED72", "3날 래디우스 - 일반/롱넥", "1.0", "20.0", 457],
+    ["ALU-CUT", "스퀘어", "2", "E5D71 / GED71", "2날 스퀘어", "1.0", "20.0", 458],
+    ["ALU-CUT", "스퀘어", "3", "E5D70 / GED70", "3날 스퀘어", "1.0", "20.0", 459],
+    ["ALU-CUT", "스퀘어", "3", "E5D74 / GED74", "3날 웨이브컷(챔퍼 타입)", "6.0", "20.0", 463],
+    ["ALU-CUT", "스퀘어", "3", "E5E83 / GEE83", "3날 롱넥 스퀘어", "1.0", "12.0", 464],
+    ["ALU-CUT", "라핑", "3", "E5D73 / GED73", "3날 라핑(챔퍼 타입) - 일반/롱넥", "4.0", "20.0", 466],
+    ["ALU-CUT", "라핑", "3", "E5E84 / GEE84", "3날 고이송용 라핑(코너R) - 일반/롱넥", "6.0", "20.0", 467],
+
+    // V7 PLUS (p.14)
+    ["V7 PLUS", "래디우스", "4", "GMI48", "4날 칩브레이커", "6.0", "16.0", 477],
+    ["V7 PLUS", "스퀘어", "4", "GMG86", "4날 스퀘어", "1.0", "20.0", 478],
+    ["V7 PLUS", "스퀘어", "4", "GMH60", "4날 스퀘어(챔퍼 타입)", "1.0", "25.0", 479],
+    ["V7 PLUS", "래디우스", "4", "GMG87", "4날 래디우스(표준+롱 생크)", "1.0", "25.0", 480],
+    ["V7 PLUS", "볼", "4", "GMH61", "4날 볼(표준+롱 생크)", "3.0", "25.0", 482],
+    ["V7 PLUS", "스퀘어", "6", "GMH62", "6날 스퀘어", "3.0", "25.0", 483],
+    ["V7 PLUS", "스퀘어", "6", "GMH63", "6날 롱 스퀘어", "3.0", "25.0", 484],
+    ["V7 PLUS", "래디우스", "6", "GMH64", "6날 래디우스", "6.0", "25.0", 485],
+    ["V7 PLUS", "래디우스", "6", "GMI35", "6날 롱 래디우스", "6.0", "25.0", 486],
+    ["V7 PLUS", "스퀘어", "6", "GMI24", "6날 롱 스퀘어(칩스플리터)", "6.0", "25.0", 487],
+    ["V7 PLUS", "래디우스", "6", "GMI25", "6날 롱 래디우스(칩스플리터)", "6.0", "25.0", 488],
+
+    // TitaNox Power (p.14)
+    ["TitaNox Power", "스퀘어", "4", "GMH54", "4날 스퀘어", "1.0", "20.0", 499],
+    ["TitaNox Power", "래디우스", "4", "GMH55", "4날 래디우스(표준+롱 생크)", "1.0", "25.0", 500],
+    ["TitaNox Power", "래디우스", "4", "GMG40", "4날 더블코어 롱넥 래디우스(수출)", "6.0", "25.0", 502],
+    ["TitaNox Power", "래디우스", "5", "GMG30", "5날 롱 래디우스(수출)", "6.0", "25.0", 503],
+    ["TitaNox Power", "스퀘어", "5", "GMG26", "5날 롱 스퀘어(챔퍼 타입/수출)", "6.0", "25.0", 504],
+
+    // Super Alloy (p.14)
+    ["Super Alloy", "스퀘어", "4", "EMH77", "4날 스퀘어", "1.0", "20.0", 513],
+    ["Super Alloy", "스퀘어", "4", "EMH78", "4날 스퀘어(챔퍼 타입)", "1.0", "20.0", 514],
+    ["Super Alloy", "래디우스", "4", "EMH79", "4날 래디우스", "1.0", "25.0", 515],
+
+    // WIDE-CUT (p.15)
+    ["WIDE-CUT", "스퀘어", "1", "E5E88 / GEE88", "1날 스퀘어(챔퍼 타입)", "0.5", "12.0", 521],
+    ["WIDE-CUT", "스퀘어", "1", "E5E89 / GEE89", "1날 다운컷 스퀘어(챔퍼 타입)", "1.0", "12.0", 523],
+    ["WIDE-CUT", "볼", "2", "E5D80 / G9D80 / GED80", "2날 볼", "0.1", "20.0", 524],
+    ["WIDE-CUT", "스퀘어", "2", "E5D78 / G9D78 / GED78", "2날 스퀘어", "0.1", "25.0", 526],
+    ["WIDE-CUT", "스퀘어", "3", "E5E87 / G9E87 / GEE87", "3날 스퀘어", "1.0", "20.0", 531],
+    ["WIDE-CUT", "스퀘어", "4", "E5D79 / G9D79 / GED79", "4날 스퀘어", "1.0", "25.0", 532],
+
+    // TANK-POWER (p.15)
+    ["TANK-POWER", "스퀘어", "2", "GA931", "2날 스퀘어", "1.0", "40.0", 541],
+    ["TANK-POWER", "스퀘어", "4", "GA932", "4날 스퀘어", "1.0", "40.0", 543],
+    ["TANK-POWER", "스퀘어", "4", "GAC25", "4날 미디움 / 롱 스퀘어", "3.0", "30.0", 545],
+    ["TANK-POWER", "라핑", "4~6", "GAA22", "4~6날 미디움 라핑", "6.0", "40.0", 546],
+    ["TANK-POWER", "라핑", "4~5", "GAD33", "4~5날 파인피치 라핑", "6.0", "30.0", 547],
+    ["TANK-POWER", "라핑", "4~5", "GAB58", "4~5날 미디움 파인피치 라핑", "6.0", "30.0", 548],
+    ["TANK-POWER", "라핑", "4~5", "GAD52", "4~5날 파인피치 롱 라핑", "6.0", "26.0", 549],
+
+    // 3S PLUS (p.17)
+    ["3S PLUS", "볼", "2", "CGM3S38", "2날 볼", "0.1", "20.0", 613],
+    ["3S PLUS", "볼", "2", "CGM3S46", "2날 롱넥 볼", "0.1", "12.0", 614],
+    ["3S PLUS", "래디우스", "2", "CGM3S36", "2날 래디우스", "1.0", "20.0", 617],
+    ["3S PLUS", "래디우스", "2", "CGM3S60", "2날 롱넥 래디우스", "0.6", "20.0", 618],
+    ["3S PLUS", "래디우스", "4", "CGM3S37", "4날 래디우스", "3.0", "20.0", 625],
+    ["3S PLUS", "래디우스", "4", "CGM3S47", "4날 롱넥 래디우스", "1.0", "20.0", 626],
+    ["3S PLUS", "스퀘어", "2", "CGM3S01", "2날 스퀘어", "0.1", "20.0", 631],
+    ["3S PLUS", "스퀘어", "2", "CGM3S45", "2날 롱넥 스퀘어", "0.1", "12.0", 633],
+    ["3S PLUS", "스퀘어", "4", "CGM3S02", "4날 스퀘어", "1.0", "20.0", 635],
+
+    // PH MILLS (p.17)
+    ["PH MILLS", "볼", "2", "CGPH38", "2날 볼", "1.0", "20.0", 649],
+    ["PH MILLS", "스퀘어", "2", "CGPH01", "2날 스퀘어", "1.0", "25.0", 650],
+    ["PH MILLS", "스퀘어", "4", "CGPH02", "4날 스퀘어(일반/롱넥)", "1.0", "25.0", 651],
+
+    // SUS-PLUS (p.17)
+    ["SUS-PLUS", "래디우스", "4", "CGMG63", "4날 래디우스", "1.0", "20.0", 657],
+    ["SUS-PLUS", "스퀘어", "4", "CGMG62", "4날 스퀘어(일반/롱넥)", "1.0", "20.0", 658],
+
+    // ALU-PLUS (p.17)
+    ["ALU-PLUS", "스퀘어", "2", "CE5G60", "2날 스퀘어", "1.0", "20.0", 663],
+    ["ALU-PLUS", "스퀘어", "3", "CE5G61", "3날 스퀘어", "1.0", "20.0", 664],
+
+    // M42 HSS NEW (p.18)
+    ["M42 HSS NEW", "스퀘어", "2", "CE7401", "2날 스퀘어", "1.0", "50.0", 671],
+    ["M42 HSS NEW", "스퀘어", "2", "CE7406", "2날 롱 스퀘어", "2.0", "50.0", 673],
+    ["M42 HSS NEW", "스퀘어", "4", "CE7412", "4날 스퀘어", "1.0", "50.0", 675],
+    ["M42 HSS NEW", "스퀘어", "4", "CE7659", "4날 롱 스퀘어", "2.0", "50.0", 677],
+    ["M42 HSS NEW", "라핑", "4~6", "CE7A63", "4~6날 미디움 라핑", "6.0", "50.0", 679],
+
+    // i-Xmill S (p.19)
+    ["i-Xmill S", "인서트", "-", "XMS120C", "초경 스퀘어 인서트(일반용)", "8.0", "33.0", 686],
+    ["i-Xmill S", "인서트", "-", "XMB120C", "초경 볼 인서트(일반용)", "8.0", "33.0", 687],
+    ["i-Xmill S", "인서트", "-", "XMR120C", "초경 코너 래디우스 인서트(일반용)", "8.0", "33.0", 688],
+    ["i-Xmill S", "인서트", "-", "XMB110D", "초경 볼 인서트(그라파이트용)", "8.0", "33.0", 691],
+    ["i-Xmill S", "인서트", "-", "XMR110D", "초경 코너 래디우스 인서트(그라파이트용)", "8.0", "33.0", 692],
+    ["i-Xmill S", "인서트", "-", "XMB260T", "초경 볼 인서트(고경도용)", "8.0", "33.0", 695],
+    ["i-Xmill S", "인서트", "-", "XMR260T", "초경 코너 래디우스 인서트(고경도용)", "8.0", "33.0", 696],
+    ["i-Xmill S", "인서트", "-", "XMM220T", "초경 MMC 볼 인서트(고경도용)", "8.0", "33.0", 699],
+    ["i-Xmill S", "홀더", "-", "ZBC", "초경 홀더", "8.0", "33.0", 700],
+    ["i-Xmill S", "홀더", "-", "ZBS", "스틸 홀더(스트레이트 타입)", "12.0", "33.0", 702],
+    ["i-Xmill S", "홀더", "-", "ZBT", "스틸 홀더(테이퍼 타입)", "8.0", "33.0", 703],
+    ["i-Xmill S", "홀더", "-", "ZRC", "초경 홀더(코너 래디우스 전용)", "8.0", "33.0", 704],
+    ["i-Xmill S", "홀더", "-", "MIXB / MIXR", "모듈러 헤드(볼/래디우스)", "10.0", "30.0", 705],
+    ["i-Xmill S", "홀더", "-", "ZMC", "초경 홀더(스트레이트 넥 타입)", "10.0", "32.0", 706],
+    ["i-Xmill S", "홀더", "-", "ZMS", "스틸 홀더(스트레이트 넥 타입)", "10.0", "32.0", 707],
+    ["i-Xmill S", "홀더", "-", "ZMT", "스틸 홀더(테이퍼 넥 타입)", "10.0", "32.0", 708],
+
+    // 챔퍼컷 · 챔퍼밀 · 코너라운딩 (p.20)
+    ["챔퍼컷", "기타", "2", "E5I28 / EHI28", "초경 2날 90° 챔퍼컷", "-", "-", 715],
+    ["챔퍼컷", "기타", "3", "E5I29 / EHI29", "초경 3날 90° 챔퍼컷", "0.8", "2.0", 716],
+    ["챔퍼컷", "기타", "4", "E5I30 / EHI30", "초경 4날 90° 챔퍼컷", "-", "-", 717],
+    ["챔퍼밀", "기타", "2", "E5E18 / EHE18", "초경 2날 90° 챔퍼밀", "3.0", "20.0", 721],
+    ["챔퍼밀", "기타", "2", "E5E19 / EHE19", "초경 2날 60° 챔퍼밀", "3.0", "12.0", 722],
+    ["챔퍼밀", "기타", "2", "E5E20 / EHE20", "초경 2날 120° 챔퍼밀", "3.0", "12.0", 723],
+    ["코너라운딩", "기타", "-", "E5E96 / EHE96", "초경 코너 라운딩", "-", "-", 726],
+    ["코너라운딩", "기타", "-", "E2498", "하이스 코너 라운딩", "-", "-", 727]
+];
+
+// 2. Verified Cutting Conditions from yg_end.pdf
+// Each material has baseline data keyed by machining type: slot (슬로팅), side (사이드컷팅), ball (곡면)
+const MATERIALS = {
+    S45C: {
+        iso: "P",
+        label: "S45C · 탄소강 (~HRc30)",
+        refPage: "p.492~493 (V7 PLUS) / p.262 (4G MILLS)",
+        flutes: 4,
+        slot: {
+            apD: 1.0, aeD: 1.0,
+            d: {
+                4:  { vc: 152, fz: 0.012 },
+                6:  { vc: 152, fz: 0.016 },
+                8:  { vc: 152, fz: 0.027 },
+                10: { vc: 168, fz: 0.038 },
+                12: { vc: 168, fz: 0.047 },
+                16: { vc: 168, fz: 0.053 },
+                20: { vc: 168, fz: 0.060 }
+            }
+        },
+        side: {
+            apD: 1.5, aeD: 0.5,
+            d: {
+                4:  { vc: 152, fz: 0.012 },
+                6:  { vc: 152, fz: 0.016 },
+                8:  { vc: 152, fz: 0.027 },
+                10: { vc: 168, fz: 0.038 },
+                12: { vc: 168, fz: 0.047 },
+                16: { vc: 168, fz: 0.053 },
+                20: { vc: 168, fz: 0.060 }
+            }
+        },
+        ball: {
+            flutes: 2, apD: 0.05, aeD: 0.08,
+            d: {
+                4:  { vc: 188, fz: 0.120 },
+                6:  { vc: 157, fz: 0.174 },
+                8:  { vc: 167, fz: 0.189 },
+                10: { vc: 175, fz: 0.199 },
+                12: { vc: 157, fz: 0.212 },
+                16: { vc: 168, fz: 0.238 },
+                20: { vc: 168, fz: 0.264 }
+            }
+        },
+        tools: [
+            { code: "GMI48", family: "V7 PLUS", reason: "탄소강 황삭·칩브레이커 최적" },
+            { code: "GMG86", family: "V7 PLUS", reason: "부등분할 고속·고이송 범용" },
+            { code: "SEMD98", family: "4G MILLS", reason: "곡면/정삭 2날 볼 표준" }
+        ]
+    },
+    SCM440: {
+        iso: "P",
+        label: "SCM440 · 합금강 (HRc30~40)",
+        refPage: "p.492~493 (V7 PLUS) / p.262 (4G MILLS)",
+        flutes: 4,
+        slot: {
+            apD: 1.0, aeD: 1.0,
+            d: {
+                4:  { vc: 107, fz: 0.012 },
+                6:  { vc: 107, fz: 0.016 },
+                8:  { vc: 107, fz: 0.027 },
+                10: { vc: 117, fz: 0.038 },
+                12: { vc: 117, fz: 0.047 },
+                16: { vc: 117, fz: 0.053 },
+                20: { vc: 117, fz: 0.060 }
+            }
+        },
+        side: {
+            apD: 1.5, aeD: 0.5,
+            d: {
+                4:  { vc: 107, fz: 0.012 },
+                6:  { vc: 107, fz: 0.016 },
+                8:  { vc: 107, fz: 0.027 },
+                10: { vc: 117, fz: 0.038 },
+                12: { vc: 117, fz: 0.047 },
+                16: { vc: 117, fz: 0.053 },
+                20: { vc: 117, fz: 0.060 }
+            }
+        },
+        ball: {
+            flutes: 2, apD: 0.05, aeD: 0.08,
+            d: {
+                4:  { vc: 180, fz: 0.111 },
+                6:  { vc: 152, fz: 0.153 },
+                8:  { vc: 161, fz: 0.164 },
+                10: { vc: 168, fz: 0.174 },
+                12: { vc: 151, fz: 0.187 },
+                16: { vc: 161, fz: 0.206 },
+                20: { vc: 162, fz: 0.227 }
+            }
+        },
+        tools: [
+            { code: "GMH60", family: "V7 PLUS", reason: "챔퍼 타입 코너 강성 우수" },
+            { code: "GMI48", family: "V7 PLUS", reason: "중~고부하 칩 분할 배출" },
+            { code: "SEME36", family: "4G MILLS", reason: "프리하든강 범용 4날" }
+        ]
+    },
+    HRC55: {
+        iso: "H",
+        label: "SK3 · 고경도강 (HRc55~65)",
+        refPage: "p.96 (E·FORCE GNX98)",
+        flutes: 2,
+        slot: {
+            apD: 0.03, aeD: 0.05,
+            d: {
+                4:  { vc: 207, fz: 0.088 },
+                6:  { vc: 171, fz: 0.122 },
+                8:  { vc: 181, fz: 0.132 },
+                10: { vc: 188, fz: 0.142 },
+                12: { vc: 171, fz: 0.142 },
+                16: { vc: 165, fz: 0.142 },
+                20: { vc: 160, fz: 0.142 }
+            }
+        },
+        side: {
+            apD: 0.03, aeD: 0.05,
+            d: {
+                4:  { vc: 207, fz: 0.088 },
+                6:  { vc: 171, fz: 0.122 },
+                8:  { vc: 181, fz: 0.132 },
+                10: { vc: 188, fz: 0.142 },
+                12: { vc: 171, fz: 0.142 },
+                16: { vc: 165, fz: 0.142 },
+                20: { vc: 160, fz: 0.142 }
+            }
+        },
+        ball: {
+            flutes: 2, apD: 0.03, aeD: 0.05,
+            d: {
+                4:  { vc: 207, fz: 0.088 },
+                6:  { vc: 171, fz: 0.122 },
+                8:  { vc: 181, fz: 0.132 },
+                10: { vc: 188, fz: 0.142 },
+                12: { vc: 171, fz: 0.142 },
+                16: { vc: 165, fz: 0.142 },
+                20: { vc: 160, fz: 0.142 }
+            }
+        },
+        tools: [
+            { code: "GNX98", family: "E·FORCE", reason: "HRc50+ 고경도강 고속 볼" },
+            { code: "GNX36", family: "E·FORCE", reason: "고경도강 스퀘어 평면·측면" },
+            { code: "SG8A02", family: "X5070 S", reason: "열처리강 고속 정밀 가공" }
+        ]
+    },
+    SUS304: {
+        iso: "M",
+        label: "SUS304 · 스테인리스강 300계",
+        refPage: "p.492~493 (V7 PLUS) / p.431 (SUS-CUT)",
+        flutes: 4,
+        slot: {
+            apD: 1.0, aeD: 1.0,
+            d: {
+                4:  { vc: 115, fz: 0.012 },
+                6:  { vc: 115, fz: 0.018 },
+                8:  { vc: 115, fz: 0.028 },
+                10: { vc: 115, fz: 0.048 },
+                12: { vc: 115, fz: 0.056 },
+                16: { vc: 115, fz: 0.063 },
+                20: { vc: 115, fz: 0.068 }
+            }
+        },
+        side: {
+            apD: 1.5, aeD: 0.5,
+            d: {
+                4:  { vc: 115, fz: 0.012 },
+                6:  { vc: 115, fz: 0.018 },
+                8:  { vc: 115, fz: 0.028 },
+                10: { vc: 115, fz: 0.048 },
+                12: { vc: 115, fz: 0.056 },
+                16: { vc: 115, fz: 0.063 },
+                20: { vc: 115, fz: 0.068 }
+            }
+        },
+        ball: {
+            flutes: 4, apD: 1.0, aeD: 0.5,
+            d: {
+                4:  { vc: 64, fz: 0.007 },
+                6:  { vc: 63, fz: 0.014 },
+                8:  { vc: 63, fz: 0.025 },
+                10: { vc: 64, fz: 0.039 },
+                12: { vc: 63, fz: 0.046 },
+                16: { vc: 63, fz: 0.060 },
+                20: { vc: 63, fz: 0.073 }
+            }
+        },
+        tools: [
+            { code: "EMD82", family: "SUS-CUT", reason: "오스테나이트계 전용 형상" },
+            { code: "CGMG62", family: "SUS-PLUS", reason: "NEW 스테인리스 고능률" },
+            { code: "EMD88", family: "SUS-CUT", reason: "스테인리스 곡면 4날 볼" }
+        ]
+    },
+    SUS420: {
+        iso: "M",
+        label: "SUS420 · 스테인리스강 400계",
+        refPage: "p.492~493 (V7 PLUS) / p.431 (SUS-CUT)",
+        flutes: 4,
+        slot: {
+            apD: 1.0, aeD: 1.0,
+            d: {
+                4:  { vc: 161, fz: 0.010 },
+                6:  { vc: 161, fz: 0.013 },
+                8:  { vc: 161, fz: 0.022 },
+                10: { vc: 161, fz: 0.034 },
+                12: { vc: 161, fz: 0.040 },
+                16: { vc: 161, fz: 0.045 },
+                20: { vc: 161, fz: 0.050 }
+            }
+        },
+        side: {
+            apD: 1.5, aeD: 0.5,
+            d: {
+                4:  { vc: 161, fz: 0.010 },
+                6:  { vc: 161, fz: 0.013 },
+                8:  { vc: 161, fz: 0.022 },
+                10: { vc: 161, fz: 0.034 },
+                12: { vc: 161, fz: 0.040 },
+                16: { vc: 161, fz: 0.045 },
+                20: { vc: 161, fz: 0.050 }
+            }
+        },
+        ball: {
+            flutes: 4, apD: 1.0, aeD: 0.5,
+            d: {
+                4:  { vc: 88, fz: 0.007 },
+                6:  { vc: 89, fz: 0.014 },
+                8:  { vc: 88, fz: 0.024 },
+                10: { vc: 88, fz: 0.038 },
+                12: { vc: 89, fz: 0.046 },
+                16: { vc: 88, fz: 0.056 },
+                20: { vc: 88, fz: 0.066 }
+            }
+        },
+        tools: [
+            { code: "EMD82", family: "SUS-CUT", reason: "마르텐사이트계 안정 가공" },
+            { code: "GMI48", family: "V7 PLUS", reason: "부등분할 채터링 억제" },
+            { code: "CGMG63", family: "SUS-PLUS", reason: "NEW 코너 강성 래디우스" }
+        ]
+    },
+    FCD: {
+        iso: "K",
+        label: "FC / FCD · 주철",
+        refPage: "p.492~493 (V7 PLUS)",
+        flutes: 4,
+        slot: {
+            apD: 1.0, aeD: 1.0,
+            d: {
+                4:  { vc: 112, fz: 0.015 },
+                6:  { vc: 112, fz: 0.020 },
+                8:  { vc: 112, fz: 0.034 },
+                10: { vc: 123, fz: 0.048 },
+                12: { vc: 123, fz: 0.058 },
+                16: { vc: 123, fz: 0.065 },
+                20: { vc: 123, fz: 0.072 }
+            }
+        },
+        side: {
+            apD: 1.5, aeD: 0.5,
+            d: {
+                4:  { vc: 112, fz: 0.015 },
+                6:  { vc: 112, fz: 0.020 },
+                8:  { vc: 112, fz: 0.034 },
+                10: { vc: 123, fz: 0.048 },
+                12: { vc: 123, fz: 0.058 },
+                16: { vc: 123, fz: 0.065 },
+                20: { vc: 123, fz: 0.072 }
+            }
+        },
+        ball: {
+            flutes: 4, apD: 0.1, aeD: 0.15,
+            d: {
+                4:  { vc: 140, fz: 0.014 },
+                6:  { vc: 140, fz: 0.021 },
+                8:  { vc: 140, fz: 0.028 },
+                10: { vc: 140, fz: 0.035 },
+                12: { vc: 140, fz: 0.042 },
+                16: { vc: 140, fz: 0.053 },
+                20: { vc: 140, fz: 0.060 }
+            }
+        },
+        tools: [
+            { code: "GMI48", family: "V7 PLUS", reason: "주철 고능률 슬로팅·측면" },
+            { code: "GMH62", family: "V7 PLUS", reason: "6날 고이송 정삭·측면" },
+            { code: "GMH54", family: "TitaNox Power", reason: "내마모성·강성 우수" }
+        ]
+    },
+    AL6061: {
+        iso: "N",
+        label: "AL6061 · 알루미늄 비철금속",
+        refPage: "p.449~450 (ALU-CUT HPC E5I44/JAI44)",
+        flutes: 3,
+        slot: {
+            apD: 1.0, aeD: 1.0,
+            d: {
+                4:  { vc: 488, fz: 0.042 },
+                6:  { vc: 488, fz: 0.076 },
+                8:  { vc: 488, fz: 0.095 },
+                10: { vc: 488, fz: 0.114 },
+                12: { vc: 488, fz: 0.152 },
+                16: { vc: 488, fz: 0.168 },
+                20: { vc: 488, fz: 0.191 }
+            }
+        },
+        side: {
+            apD: 1.5, aeD: 0.5,
+            d: {
+                4:  { vc: 610, fz: 0.042 },
+                6:  { vc: 610, fz: 0.076 },
+                8:  { vc: 610, fz: 0.095 },
+                10: { vc: 610, fz: 0.114 },
+                12: { vc: 610, fz: 0.152 },
+                16: { vc: 610, fz: 0.168 },
+                20: { vc: 610, fz: 0.191 }
+            }
+        },
+        ball: {
+            flutes: 2, apD: 0.15, aeD: 0.25,
+            d: {
+                4:  { vc: 400, fz: 0.045 },
+                6:  { vc: 400, fz: 0.070 },
+                8:  { vc: 400, fz: 0.090 },
+                10: { vc: 400, fz: 0.110 },
+                12: { vc: 400, fz: 0.135 },
+                16: { vc: 400, fz: 0.155 },
+                20: { vc: 400, fz: 0.175 }
+            }
+        },
+        tools: [
+            { code: "E5I44 / JAI44", family: "ALU-CUT HPC", reason: "알루미늄 헤비컷팅·고속 가공" },
+            { code: "E5D70 / GED70", family: "ALU-CUT", reason: "범용 알루미늄 3날 스퀘어" },
+            { code: "CE5G61", family: "ALU-PLUS", reason: "NEW 고가성비 3날 스퀘어" }
+        ]
+    },
+    ADC12: {
+        iso: "N",
+        label: "ADC12 · 알루미늄 주조 합금",
+        refPage: "p.449~450 (ALU-CUT HPC E5I44/JAI44)",
+        flutes: 3,
+        slot: {
+            apD: 1.0, aeD: 1.0,
+            d: {
+                4:  { vc: 183, fz: 0.042 },
+                6:  { vc: 183, fz: 0.076 },
+                8:  { vc: 183, fz: 0.095 },
+                10: { vc: 183, fz: 0.114 },
+                12: { vc: 183, fz: 0.152 },
+                16: { vc: 183, fz: 0.168 },
+                20: { vc: 183, fz: 0.191 }
+            }
+        },
+        side: {
+            apD: 1.5, aeD: 0.5,
+            d: {
+                4:  { vc: 244, fz: 0.042 },
+                6:  { vc: 244, fz: 0.076 },
+                8:  { vc: 244, fz: 0.095 },
+                10: { vc: 244, fz: 0.114 },
+                12: { vc: 244, fz: 0.152 },
+                16: { vc: 244, fz: 0.168 },
+                20: { vc: 244, fz: 0.191 }
+            }
+        },
+        ball: {
+            flutes: 2, apD: 0.15, aeD: 0.25,
+            d: {
+                4:  { vc: 183, fz: 0.040 },
+                6:  { vc: 183, fz: 0.065 },
+                8:  { vc: 183, fz: 0.085 },
+                10: { vc: 183, fz: 0.105 },
+                12: { vc: 183, fz: 0.130 },
+                16: { vc: 183, fz: 0.150 },
+                20: { vc: 183, fz: 0.170 }
+            }
+        },
+        tools: [
+            { code: "E5I44 / JAI44", family: "ALU-CUT HPC", reason: "DLC 코팅 옵션으로 마모 억제" },
+            { code: "E5I45 / JAI45", family: "ALU-CUT HPC", reason: "코너 강화 3날 래디우스" },
+            { code: "E5D73 / GED73", family: "ALU-CUT", reason: "주조재 황삭 라핑" }
+        ]
+    },
+    TITAN: {
+        iso: "S",
+        label: "TiAl6V4 · 티타늄 합금",
+        refPage: "p.505~506 (TitaNox Power GMH54)",
+        flutes: 4,
+        slot: {
+            apD: 1.0, aeD: 1.0,
+            d: {
+                4:  { vc: 44, fz: 0.025 },
+                6:  { vc: 44, fz: 0.034 },
+                8:  { vc: 44, fz: 0.046 },
+                10: { vc: 44, fz: 0.057 },
+                12: { vc: 44, fz: 0.067 },
+                16: { vc: 44, fz: 0.086 },
+                20: { vc: 44, fz: 0.095 }
+            }
+        },
+        side: {
+            apD: 1.0, aeD: 0.4,
+            d: {
+                4:  { vc: 56, fz: 0.025 },
+                6:  { vc: 56, fz: 0.034 },
+                8:  { vc: 56, fz: 0.048 },
+                10: { vc: 56, fz: 0.057 },
+                12: { vc: 56, fz: 0.067 },
+                16: { vc: 56, fz: 0.086 },
+                20: { vc: 56, fz: 0.095 }
+            }
+        },
+        ball: {
+            flutes: 4, apD: 0.1, aeD: 0.4,
+            d: {
+                4:  { vc: 56, fz: 0.025 },
+                6:  { vc: 56, fz: 0.034 },
+                8:  { vc: 56, fz: 0.048 },
+                10: { vc: 56, fz: 0.057 },
+                12: { vc: 56, fz: 0.067 },
+                16: { vc: 56, fz: 0.086 },
+                20: { vc: 56, fz: 0.095 }
+            }
+        },
+        tools: [
+            { code: "GMH54", family: "TitaNox Power", reason: "티타늄 전용 더블코어 스퀘어" },
+            { code: "GMH55", family: "TitaNox Power", reason: "코너 치핑 방지 래디우스" },
+            { code: "GMI48", family: "V7 PLUS", reason: "칩브레이커 부하 분산" }
+        ]
+    },
+    INCONEL: {
+        iso: "S",
+        label: "Inconel 718 · 내열합금",
+        refPage: "p.505~506 (TitaNox Power GMH54)",
+        flutes: 4,
+        slot: {
+            apD: 0.4, aeD: 1.0,
+            d: {
+                4:  { vc: 20, fz: 0.012 },
+                6:  { vc: 20, fz: 0.018 },
+                8:  { vc: 20, fz: 0.024 },
+                10: { vc: 20, fz: 0.030 },
+                12: { vc: 20, fz: 0.036 },
+                16: { vc: 20, fz: 0.044 },
+                20: { vc: 20, fz: 0.050 }
+            }
+        },
+        side: {
+            apD: 0.6, aeD: 0.3,
+            d: {
+                4:  { vc: 25, fz: 0.014 },
+                6:  { vc: 25, fz: 0.020 },
+                8:  { vc: 25, fz: 0.026 },
+                10: { vc: 25, fz: 0.032 },
+                12: { vc: 25, fz: 0.038 },
+                16: { vc: 25, fz: 0.048 },
+                20: { vc: 25, fz: 0.055 }
+            }
+        },
+        ball: {
+            flutes: 4, apD: 0.1, aeD: 0.25,
+            d: {
+                4:  { vc: 25, fz: 0.014 },
+                6:  { vc: 25, fz: 0.020 },
+                8:  { vc: 25, fz: 0.026 },
+                10: { vc: 25, fz: 0.032 },
+                12: { vc: 25, fz: 0.038 },
+                16: { vc: 25, fz: 0.048 },
+                20: { vc: 25, fz: 0.055 }
+            }
+        },
+        tools: [
+            { code: "EMH77", family: "Super Alloy", reason: "내열합금 전용 4날 스퀘어" },
+            { code: "EMH79", family: "Super Alloy", reason: "내열합금 코너 R 가공" },
+            { code: "GMH54", family: "TitaNox Power", reason: "난삭재 안정 절삭" }
+        ]
+    }
+};
+
+// Stage adjustment multipliers relative to catalog nominal values
+const STAGE_FACTORS = {
+    "황삭": { vc: 0.90, fz: 1.05, ap: 1.00, ae: 1.00, note: "황삭 기준: 칩 배출과 공구 강성 확보를 위해 Vc -10%, 이송 +5% 적용" },
+    "중삭": { vc: 1.00, fz: 1.00, ap: 0.70, ae: 0.65, note: "중삭 기준: 카탈로그 표준 Vc/Fz 유지, 절삭 깊이·폭 완화" },
+    "정삭": { vc: 1.20, fz: 0.70, ap: 0.35, ae: 0.25, note: "정삭 기준: 표면 조도 향상을 위해 Vc +20%, Fz -30%, 소절삭(저 Ap·Ae) 적용" }
+};
+
+let selectedMethod = "슬로팅";
+let selectedStage = "황삭";
+let selectedDiameter = 10;
+let selectedToolIndex = 0;
+
+function getToolImageKey(code) {
+    return code.split("/")[0].trim();
+}
+
+// 황삭(Roughing) 제1추천 라핑 엔드밀 매핑 (yg_end.pdf 실존 시리즈 기준)
+const ROUGHING_FIRST = {
+    S45C:    { code: "SG9E76",        family: "4G MILLS",      reason: "황삭 제1추천 · 탄소강 챔퍼 타입 라핑", isRoughingPrimary: true },
+    SCM440:  { code: "SG9E77",        family: "4G MILLS",      reason: "황삭 제1추천 · 합금강 X-SPEED 라핑", isRoughingPrimary: true },
+    FCD:     { code: "GAA22",         family: "TANK-POWER",    reason: "황삭 제1추천 · 주철 강력 미디움 라핑", isRoughingPrimary: true },
+    SUS304:  { code: "EMD92",         family: "SUS-CUT",       reason: "황삭 제1추천 · 스테인리스 전용 라핑", isRoughingPrimary: true },
+    SUS420:  { code: "EHD87",         family: "SUS-CUT",       reason: "황삭 제1추천 · SUS 5날 TN라핑", isRoughingPrimary: true },
+    AL6061:  { code: "E5D73 / GED73", family: "ALU-CUT",       reason: "황삭 제1추천 · 알루미늄 전용 3날 라핑", isRoughingPrimary: true },
+    ADC12:   { code: "E5D73 / GED73", family: "ALU-CUT",       reason: "황삭 제1추천 · 주조 알루미늄 3날 라핑", isRoughingPrimary: true },
+    TITAN:   { code: "GMI48",         family: "V7 PLUS",       reason: "황삭 제1추천 · 티타늄 칩브레이커(준라핑)", isRoughingPrimary: true },
+    INCONEL: { code: "GMI48",         family: "V7 PLUS",       reason: "황삭 제1추천 · 내열합금 칩브레이커(준라핑)", isRoughingPrimary: true }
+};
+
+// 곡면가공(볼) 전용 볼 엔드밀 3종 매핑 (yg_end.pdf 실존 시리즈 기준)
+const BALL_TOOLS = {
+    S45C: [
+        { code: "SEMD98", family: "4G MILLS",  reason: "곡면/정삭 대표 2날 볼 엔드밀" },
+        { code: "GMH61",  family: "V7 PLUS",   reason: "부등분할 고속 4날 볼 엔드밀" },
+        { code: "CGM3S38", family: "3S PLUS",  reason: "범용 고가성비 2날 볼 엔드밀" }
+    ],
+    SCM440: [
+        { code: "SEMD98", family: "4G MILLS",  reason: "합금강/프리하든강 2날 볼 표준" },
+        { code: "GMH61",  family: "V7 PLUS",   reason: "부등분할 4날 볼(표준+롱 생크)" },
+        { code: "SEM813", family: "X-POWER S", reason: "고강성 곡면 가공용 2날 볼" }
+    ],
+    HRC55: [
+        { code: "GNX98",  family: "E·FORCE",  reason: "HRc50+ 고경도강 고속 2날 볼" },
+        { code: "SG8A38", family: "X5070 S",  reason: "열처리강 정밀 2날 볼" },
+        { code: "ESE93",  family: "CBN",      reason: "초정밀 고경도 2날 CBN 볼" }
+    ],
+    SUS304: [
+        { code: "EMD88",  family: "SUS-CUT",  reason: "스테인리스 전용 4날 볼 엔드밀" },
+        { code: "GMH61",  family: "V7 PLUS",  reason: "부등분할 진동 억제 4날 볼" },
+        { code: "SEMD98", family: "4G MILLS", reason: "곡면 정삭 2날 볼 범용" }
+    ],
+    SUS420: [
+        { code: "EMD88",  family: "SUS-CUT",  reason: "마르텐사이트 SUS 전용 4날 볼" },
+        { code: "GMH61",  family: "V7 PLUS",  reason: "부등분할 진동 억제 4날 볼" },
+        { code: "SEMD98", family: "4G MILLS", reason: "곡면 정삭 2날 볼 범용" }
+    ],
+    FCD: [
+        { code: "GMH61",  family: "V7 PLUS",  reason: "주철 고속·고강성 4날 볼" },
+        { code: "SEMD98", family: "4G MILLS", reason: "범용 2날 볼 엔드밀" },
+        { code: "EIE21",  family: "G-CUT",    reason: "정밀 곡면 가공용 2날 볼" }
+    ],
+    AL6061: [
+        { code: "E5D80 / G9D80 / GED80", family: "WIDE-CUT", reason: "비철/알루미늄 고속 2날 볼" },
+        { code: "SEMD98",  family: "4G MILLS", reason: "범용 2날 볼 엔드밀" },
+        { code: "CGM3S38", family: "3S PLUS",  reason: "경절삭 곡면용 2날 볼" }
+    ],
+    ADC12: [
+        { code: "E5D80 / G9D80 / GED80", family: "WIDE-CUT", reason: "알루미늄 주조재 곡면 2날 볼" },
+        { code: "SEMD98",  family: "4G MILLS", reason: "범용 2날 볼 엔드밀" },
+        { code: "CGM3S38", family: "3S PLUS",  reason: "경절삭 곡면용 2날 볼" }
+    ],
+    TITAN: [
+        { code: "GMH61",  family: "V7 PLUS",   reason: "난삭재 안정 절삭 4날 볼" },
+        { code: "EMD88",  family: "SUS-CUT",   reason: "난삭·스테인리스 전용 4날 볼" },
+        { code: "SEM813", family: "X-POWER S", reason: "고강성 2날 볼 엔드밀" }
+    ],
+    INCONEL: [
+        { code: "GMH61",  family: "V7 PLUS",   reason: "내열합금 진동 억제 4날 볼" },
+        { code: "EMD88",  family: "SUS-CUT",   reason: "난삭·스테인리스 전용 4날 볼" },
+        { code: "SEM813", family: "X-POWER S", reason: "고강성 2날 볼 엔드밀" }
+    ]
+};
+
+function getRecommendedTools(matKey, mat) {
+    // 곡면가공(볼) 선택 시 황삭/중삭/정삭 모두 볼 엔드밀 전용 시리즈 우선 추천
+    if (selectedMethod === "곡면" && BALL_TOOLS[matKey]) {
+        return BALL_TOOLS[matKey];
+    }
+    if (selectedStage === "황삭" && ROUGHING_FIRST[matKey]) {
+        const rough = ROUGHING_FIRST[matKey];
+        const rest = mat.tools.filter(item => item.code !== rough.code);
+        return [rough, ...rest].slice(0, 3);
+    }
+    return mat.tools;
+}
+
+function renderToolPreview(mat, tools) {
+    const list = tools || mat.tools;
+    if (!mat || !list || !list.length) return;
+    if (selectedToolIndex >= list.length) selectedToolIndex = 0;
+    const t = list[selectedToolIndex];
+    const info = findToolInfo(t.code, t.family);
+    const imgKey = getToolImageKey(t.code);
+    const imgEl = document.getElementById("preview-tool-img");
+    imgEl.src = `tool_images/${imgKey}.png`;
+    imgEl.alt = `${t.family} ${t.code} ${info ? info[4] : ""}`;
+    document.getElementById("preview-tool-code").textContent = t.isRoughingPrimary
+        ? `[1순위 라핑] ${t.family} · ${t.code}`
+        : `${t.family} · ${t.code}`;
+    document.getElementById("preview-tool-name").textContent = info ? `${info[4]} (${info[5]}~${info[6]}mm)` : "";
+
+    const pageWrap = document.getElementById("preview-page-wrap");
+    if (info) {
+        pageWrap.outerHTML = `<a class="badge badge-page page-link" id="preview-page-wrap" href="yg_end.pdf#page=${info[7]}" target="_blank" rel="noopener" title="yg_end.pdf ${info[7]}페이지 열기">p.${info[7]} ↗</a>`;
+    } else {
+        pageWrap.outerHTML = `<span class="badge badge-page" id="preview-page-wrap">-</span>`;
+    }
+
+    const tabsEl = document.getElementById("preview-tool-tabs");
+    tabsEl.innerHTML = list.map((item, idx) => `
+        <button type="button" class="tool-thumb-btn ${idx === selectedToolIndex ? "active" : ""}" data-idx="${idx}" title="${item.family} ${item.code}">${item.code.split("/")[0].trim()}</button>
+    `).join("");
+
+    tabsEl.querySelectorAll(".tool-thumb-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            selectedToolIndex = Number(btn.dataset.idx);
+            renderToolPreview(mat, list);
+            document.querySelectorAll("#result-content .tool-card").forEach((c, i) => {
+                c.classList.toggle("selected", i === selectedToolIndex);
+            });
+        });
+    });
+}
+
+// Tab Switching
+document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+    });
+});
+
+// Toggle Button Groups
+function setupToggleGroup(selector, onChange) {
+    const btns = document.querySelectorAll(selector);
+    btns.forEach(btn => {
+        btn.addEventListener("click", () => {
+            btns.forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            onChange(btn.dataset.value);
+        });
+    });
+}
+
+setupToggleGroup("#method-group .btn-toggle", val => {
+    selectedMethod = val;
+    selectedToolIndex = 0;
+    renderRecommendation();
+});
+setupToggleGroup("#stage-group .btn-toggle", val => {
+    selectedStage = val;
+    selectedToolIndex = 0;
+    renderRecommendation();
+});
+setupToggleGroup("#diameter-group .btn-toggle", val => {
+    selectedDiameter = Number(val);
+    renderRecommendation();
+});
+
+document.getElementById("material").addEventListener("change", () => {
+    selectedToolIndex = 0;
+    renderRecommendation();
+});
+document.getElementById("recommend-btn").addEventListener("click", renderRecommendation);
+
+function findToolInfo(code, family) {
+    return CATALOG_INDEX.find(item => item[0] === family && item[3].includes(code))
+        || CATALOG_INDEX.find(item => item[3].includes(code))
+        || null;
+}
+
+function round(val, digits = 0) {
+    const p = Math.pow(10, digits);
+    return Math.round(val * p) / p;
+}
+
+function renderRecommendation() {
+    const matKey = document.getElementById("material").value;
+    const mat = MATERIALS[matKey];
+    const opKey = selectedMethod === "슬로팅" ? "slot" : (selectedMethod === "곡면" ? "ball" : "side");
+    const op = mat[opKey];
+    const base = op.d[selectedDiameter] || op.d[10];
+    const flutes = op.flutes || mat.flutes;
+    const st = STAGE_FACTORS[selectedStage];
+
+    const vc = round(base.vc * st.vc, 0);
+    const fz = round(base.fz * st.fz, 3);
+    const rpm = Math.round((vc * 1000) / (Math.PI * selectedDiameter));
+    const feed = Math.round(rpm * flutes * fz);
+    const apD = round(op.apD * st.ap, 2);
+    const aeD = round(op.aeD * st.ae, 2);
+    const apMm = round(selectedDiameter * apD, 2);
+    const aeMm = round(selectedDiameter * aeD, 2);
+
+    document.getElementById("result-ref").textContent = "참조: " + mat.refPage;
+
+    const tools = getRecommendedTools(matKey, mat);
+
+    const toolCardsHtml = tools.map((t, idx) => {
+        const info = findToolInfo(t.code, t.family);
+        const shape = info ? info[1] : "-";
+        const z = info ? info[2] : flutes;
+        const range = info ? `${info[5]} ~ ${info[6]} mm` : "-";
+        const name = info ? info[4] : "";
+        const pageHtml = info
+            ? `<a class="badge badge-page page-link" href="yg_end.pdf#page=${info[7]}" target="_blank" rel="noopener" title="yg_end.pdf ${info[7]}페이지 열기" onclick="event.stopPropagation()">p.${info[7]} ↗</a>`
+            : `<span class="badge badge-page">-</span>`;
+        const primaryBadge = t.isRoughingPrimary
+            ? `<span class="badge" style="background:#fee2e2; color:#b91c1c; border:1px solid #fecaca;">황삭 1순위 · 라핑</span>`
+            : "";
+
+        return `
+            <div class="tool-card ${idx === selectedToolIndex ? "selected" : ""}" data-tool-idx="${idx}" style="cursor:pointer;">
+                <div class="tool-card-top">
+                    <span class="badge badge-series">${t.family}</span>
+                    ${pageHtml}
+                </div>
+                ${primaryBadge}
+                <div class="tool-code">${t.code}</div>
+                <div class="tool-name">${name}</div>
+                <div class="tool-fit">${t.reason}</div>
+                <div class="tool-meta">
+                    <div>형상: <strong>${shape}</strong> · 날수: <strong>${z}날</strong></div>
+                    <div>제원 범위: <strong>${range}</strong></div>
+                </div>
+            </div>
+        `;
+    }).join("");
+
+    document.getElementById("result-content").innerHTML = `
+        <div class="summary-bar">
+            <div>
+                <span class="badge badge-iso-${mat.iso}">ISO ${mat.iso}</span>
+                <strong style="margin-left:6px;">${mat.label}</strong>
+            </div>
+            <div style="color:#475569; font-weight:600;">
+                ${selectedMethod} · ${selectedStage} · Ø${selectedDiameter}mm · ${flutes}날 기준
+            </div>
+        </div>
+
+        <div class="metrics-grid">
+            <div class="metric-box primary">
+                <div class="metric-label">RPM (회전수)</div>
+                <div class="metric-val" id="m-rpm">${rpm.toLocaleString()}</div>
+                <div class="metric-sub">rev/min</div>
+            </div>
+            <div class="metric-box primary">
+                <div class="metric-label">FEED (이송속도)</div>
+                <div class="metric-val" id="m-feed">${feed.toLocaleString()}</div>
+                <div class="metric-sub">mm/min</div>
+            </div>
+            <div class="metric-box">
+                <div class="metric-label">Vc (절삭속도)</div>
+                <div class="metric-val">${vc}</div>
+                <div class="metric-sub">m/min</div>
+            </div>
+            <div class="metric-box">
+                <div class="metric-label">Fz (날당 이송)</div>
+                <div class="metric-val">${fz.toFixed(3)}</div>
+                <div class="metric-sub">mm/tooth</div>
+            </div>
+            <div class="metric-box">
+                <div class="metric-label">Ap (절삭 깊이)</div>
+                <div class="metric-val">${apMm}</div>
+                <div class="metric-sub">mm (${apD}D)</div>
+            </div>
+            <div class="metric-box">
+                <div class="metric-label">Ae (절삭 폭)</div>
+                <div class="metric-val">${aeMm}</div>
+                <div class="metric-sub">mm (${aeD}D)</div>
+            </div>
+        </div>
+
+        <div class="note-box">
+            <strong>가공 시점 보정:</strong> ${st.note}<br>
+            ${selectedMethod === "평면" ? "※ 평면가공은 카탈로그 측면(사이드컷팅) 데이터를 기준으로 산출했습니다." : ""}
+            ${matKey === "HRC55" ? "※ 고경도강(E·FORCE GNX98)은 고속 소절삭(Ap 0.03D, Ae 0.05D) 조건이며 건식/에어블로우 가공을 권장합니다." : ""}
+        </div>
+
+        <div class="section-title" style="margin-bottom:10px;">
+            <span>추천 YG-1 공구 시리즈</span>
+            <span style="font-size:0.75rem; font-weight:500; color:var(--muted);">yg_end.pdf 인덱스 검증 완료</span>
+        </div>
+        <div class="tool-cards">${toolCardsHtml}</div>
+
+        <div class="calc-box">
+            <div style="font-size:0.83rem; font-weight:700; color:var(--yg-navy);">현장 미세 조정 계산기 (실시간 동기화)</div>
+            <div class="calc-grid">
+                <div class="calc-field">
+                    <label for="c-d">직경 D (mm)</label>
+                    <input type="number" id="c-d" value="${selectedDiameter}" step="0.5" min="0.1">
+                </div>
+                <div class="calc-field">
+                    <label for="c-z">날수 Z</label>
+                    <input type="number" id="c-z" value="${flutes}" step="1" min="1" max="12">
+                </div>
+                <div class="calc-field">
+                    <label for="c-vc">Vc (m/min)</label>
+                    <input type="number" id="c-vc" value="${vc}" step="1" min="1">
+                </div>
+                <div class="calc-field">
+                    <label for="c-fz">Fz (mm/tooth)</label>
+                    <input type="number" id="c-fz" value="${fz.toFixed(3)}" step="0.005" min="0.001">
+                </div>
+            </div>
+            <div class="calc-output" id="calc-output">
+                <span>계산 RPM: <strong>${rpm.toLocaleString()}</strong> rev/min</span>
+                <span>계산 FEED: <strong>${feed.toLocaleString()}</strong> mm/min</span>
+            </div>
+        </div>
+    `;
+
+    document.querySelectorAll("#result-content .tool-card").forEach(card => {
+        card.addEventListener("click", () => {
+            selectedToolIndex = Number(card.dataset.toolIdx);
+            document.querySelectorAll("#result-content .tool-card").forEach((c, i) => {
+                c.classList.toggle("selected", i === selectedToolIndex);
+            });
+            renderToolPreview(mat, tools);
+        });
+    });
+
+    renderToolPreview(mat, tools);
+
+    ["c-d", "c-z", "c-vc", "c-fz"].forEach(id => {
+        document.getElementById(id).addEventListener("input", () => {
+            const d = parseFloat(document.getElementById("c-d").value) || 1;
+            const z = parseFloat(document.getElementById("c-z").value) || 1;
+            const v = parseFloat(document.getElementById("c-vc").value) || 1;
+            const f = parseFloat(document.getElementById("c-fz").value) || 0.001;
+            const newRpm = Math.round((v * 1000) / (Math.PI * d));
+            const newFeed = Math.round(newRpm * z * f);
+            document.getElementById("calc-output").innerHTML = `
+                <span>계산 RPM: <strong>${newRpm.toLocaleString()}</strong> rev/min</span>
+                <span>계산 FEED: <strong>${newFeed.toLocaleString()}</strong> mm/min</span>
+            `;
+        });
+    });
+}
+
+// 3. Populate & Filter Catalog Index Table
+function initIndexFilters() {
+    const families = [...new Set(CATALOG_INDEX.map(r => r[0]))];
+    const shapes = [...new Set(CATALOG_INDEX.map(r => r[1]))];
+    const famSel = document.getElementById("index-family");
+    const shpSel = document.getElementById("index-shape");
+
+    families.forEach(f => {
+        const opt = document.createElement("option");
+        opt.value = f;
+        opt.textContent = f;
+        famSel.appendChild(opt);
+    });
+    shapes.forEach(s => {
+        const opt = document.createElement("option");
+        opt.value = s;
+        opt.textContent = s;
+        shpSel.appendChild(opt);
+    });
+
+    document.getElementById("index-search").addEventListener("input", renderIndexTable);
+    famSel.addEventListener("change", renderIndexTable);
+    shpSel.addEventListener("change", renderIndexTable);
+
+    // Update badge with exact count
+    document.querySelector("#tab-index .badge-page").textContent = `총 ${CATALOG_INDEX.length}개 시리즈 수록`;
+    renderIndexTable();
+}
+
+function renderIndexTable() {
+    const q = document.getElementById("index-search").value.trim().toLowerCase();
+    const fam = document.getElementById("index-family").value;
+    const shp = document.getElementById("index-shape").value;
+
+    const filtered = CATALOG_INDEX.filter(r => {
+        if (fam && r[0] !== fam) return false;
+        if (shp && r[1] !== shp) return false;
+        if (q) {
+            const hay = `${r[0]} ${r[1]} ${r[2]} ${r[3]} ${r[4]} p.${r[7]}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+        }
+        return true;
+    });
+
+    document.getElementById("index-count").textContent = `${filtered.length}건`;
+    const tbody = document.getElementById("index-tbody");
+
+    if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="empty-row">검색 조건에 맞는 시리즈가 없습니다.</td></tr>`;
+        return;
+    }
+
+    tbody.innerHTML = filtered.map(r => {
+        const imgKey = r[3].split("/")[0].trim();
+        return `
+        <tr>
+            <td><span class="badge badge-series">${r[0]}</span></td>
+            <td><span class="badge badge-shape">${r[1]}</span></td>
+            <td class="td-center">${r[2]}</td>
+            <td class="td-mono">${r[3]}</td>
+            <td>${r[4]}</td>
+            <td class="td-thumb"><img class="index-thumb" src="tool_images/${imgKey}.png" alt="${r[3]} ${r[4]}" loading="lazy"></td>
+            <td class="td-center">${r[5] === "-" ? "-" : `${r[5]} ~ ${r[6]}`}</td>
+            <td class="td-center"><a class="badge badge-page page-link" href="yg_end.pdf#page=${r[7]}" target="_blank" rel="noopener" title="yg_end.pdf ${r[7]}페이지 열기">p.${r[7]} ↗</a></td>
+        </tr>
+    `;
+    }).join("");
+}
+
+// Initialize
+initIndexFilters();
+renderRecommendation();
+
+// PWA: Service Worker 등록 및 앱 설치 프롬프트
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(err => {
+            console.warn("SW 등록 실패:", err);
+        });
+    });
+}
+
+let deferredPrompt = null;
+const installBtn = document.getElementById("install-btn");
+
+window.addEventListener("beforeinstallprompt", e => {
+    e.preventDefault();
+    deferredPrompt = e;
+    installBtn.classList.add("visible");
+});
+
+installBtn.addEventListener("click", async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    installBtn.classList.remove("visible");
+});
+
+window.addEventListener("appinstalled", () => {
+    deferredPrompt = null;
+    installBtn.classList.remove("visible");
+});
+</script>
+</body>
+</html>

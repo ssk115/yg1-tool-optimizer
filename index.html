@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#1b2a4a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="YG-1 공구 최적화">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <title>공구 최적화 솔루션</title>
+    <style>
+        :root {
+            --yg-navy: #1b2a4a;
+            --yg-navy-dark: #111c33;
+            --yg-red: #d9232e;
+            --yg-green: #0f766e;
+            --bg: #f3f5f8;
+            --surface: #ffffff;
+            --text: #1f2937;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 24px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hub {
+            width: 100%;
+            max-width: 960px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--yg-navy-dark) 0%, var(--yg-navy) 100%);
+            color: #fff;
+            border-radius: 16px;
+            padding: 34px 32px;
+            box-shadow: var(--shadow);
+            margin-bottom: 22px;
+            text-align: center;
+        }
+
+        .brand-mark {
+            display: inline-block;
+            background: var(--yg-red);
+            color: #fff;
+            font-weight: 900;
+            font-size: 1.05rem;
+            letter-spacing: -0.04em;
+            padding: 7px 14px;
+            border-radius: 8px;
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+        }
+
+        .hero p {
+            font-size: 0.94rem;
+            color: #cbd5e1;
+        }
+
+        .toc-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--yg-navy);
+            letter-spacing: 0.04em;
+            margin-bottom: 12px;
+            padding-left: 4px;
+        }
+
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        @media (max-width: 720px) {
+            .toc-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero {
+                padding: 26px 20px;
+            }
+            .hero h1 {
+                font-size: 1.55rem;
+            }
+        }
+
+        .toc-card {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: var(--shadow);
+            transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .toc-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+        }
+
+        .toc-card.endmill::before {
+            background: var(--yg-red);
+        }
+
+        .toc-card.tap::before {
+            background: var(--yg-green);
+        }
+
+        .toc-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12);
+            border-color: var(--yg-navy);
+        }
+
+        .toc-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .toc-num {
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 999px;
+            color: #fff;
+        }
+
+        .toc-card.endmill .toc-num { background: var(--yg-red); }
+        .toc-card.tap .toc-num { background: var(--yg-green); }
+
+        .toc-badge {
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--yg-navy);
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .toc-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--yg-navy);
+            letter-spacing: -0.02em;
+        }
+
+        .toc-desc {
+            font-size: 0.88rem;
+            color: #475569;
+            line-height: 1.55;
+        }
+
+        .toc-img-wrap {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 82px;
+        }
+
+        .toc-img-wrap img {
+            max-width: 100%;
+            max-height: 58px;
+            object-fit: contain;
+        }
+
+        .toc-features {
+            list-style: none;
+            display: grid;
+            gap: 5px;
+            font-size: 0.82rem;
+            color: #334155;
+        }
+
+        .toc-features li::before {
+            content: "✓ ";
+            font-weight: 800;
+            color: var(--yg-navy);
+        }
+
+        .toc-action {
+            margin-top: auto;
+            padding-top: 12px;
+            border-top: 1px dashed var(--border);
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--yg-navy);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 0.78rem;
+            color: var(--muted);
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+<main class="hub">
+    <header class="hero">
+        <div class="brand-mark">YG-1</div>
+        <h1>공구 최적화 솔루션</h1>
+        <p>아래 목차에서 가공 공구 카테고리를 선택하면 해당 최적화 솔루션 페이지가 열립니다.</p>
+    </header>
+
+    <div class="toc-label">목차 (TABLE OF CONTENTS)</div>
+
+    <section class="toc-grid" aria-label="공구 최적화 목차">
+        <a class="toc-card endmill" href="엔드밀 최적화 솔루션.html">
+            <div class="toc-top">
+                <span class="toc-num">01</span>
+                <span class="toc-badge">yg_end.pdf · 736p</span>
+            </div>
+            <div class="toc-title">엔드밀 최적화 솔루션</div>
+            <div class="toc-img-wrap">
+                <img src="tool_images/GMI48.png" alt="YG-1 엔드밀">
+            </div>
+            <p class="toc-desc">ISO 피삭재 그룹별 추천 절삭조건, 황삭 제1추천 라핑 엔드밀 자동 선정, 185개 시리즈 전체 인덱스</p>
+            <ul class="toc-features">
+                <li>10종 소재 · Ø4~Ø20mm 절삭조건 & 계산기</li>
+                <li>황삭 선택 시 라핑 엔드밀 제1추천 자동 표시</li>
+                <li>179종 실사 공구 이미지 · PDF 페이지 직행</li>
+            </ul>
+            <div class="toc-action">
+                <span>엔드밀 최적화 열기</span>
+                <span>→</span>
+            </div>
+        </a>
+
+        <a class="toc-card tap" href="탭 최적화 솔루션.html">
+            <div class="toc-top">
+                <span class="toc-num">02</span>
+                <span class="toc-badge">TAP.pdf · 244p</span>
+            </div>
+            <div class="toc-title">탭 최적화 솔루션</div>
+            <div class="toc-img-wrap">
+                <img src="tap_images/TRD03.png" alt="YG-1 탭">
+            </div>
+            <p class="toc-desc">소재·탭 종류별 추천 탭핑속도, 나사 규격별 전공드릴 직경표, 141개 시리즈 전체 인덱스</p>
+            <ul class="toc-features">
+                <li>12종 소재 · 6종 탭 유형 RPM / FEED 계산</li>
+                <li>M1~M32 메트릭 추천 전공드릴 직경 내장</li>
+                <li>141종 실사 공구 이미지 · PDF 페이지 직행</li>
+            </ul>
+            <div class="toc-action">
+                <span>탭 최적화 열기</span>
+                <span>→</span>
+            </div>
+        </a>
+    </section>
+
+    <footer class="footer">
+        기준 자료: <code>yg_end.pdf</code> (YG-1 엔드밀 종합) · <code>TAP.pdf</code> (YG-1 탭 종합 2025)
+    </footer>
+</main>
+</body>
+</html>
