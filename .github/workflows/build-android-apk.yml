@@ -1,0 +1,75 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main ]
+    paths-ignore:
+      - 'README.md'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Prepare web assets into www/
+        run: |
+          rm -rf www
+          mkdir -p www
+          cp index.html "엔드밀 최적화 솔루션.html" "탭 최적화 솔루션.html" manifest.json sw.js www/
+          cp -r icons tool_images tap_images www/
+
+      - name: Install Capacitor dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Add and sync Capacitor Android project
+        run: |
+          npx cap add android
+          npx cap sync android
+
+      - name: Build Debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Rename APK output
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk YG1-Tool-Optimizer.apk
+          ls -lh YG1-Tool-Optimizer.apk
+
+      - name: Upload APK as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: YG1-Tool-Optimizer-APK
+          path: YG1-Tool-Optimizer.apk
+          retention-days: 30
+
+      - name: Publish APK to GitHub Release (latest)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: "YG-1 공구 최적화 솔루션 (Android APK)"
+          body: |
+            YG-1 엔드밀·탭 카탈로그 기반 오프라인 Android 설치 파일입니다.
+            - **주의**: Play 스토어 미등록 APK이므로 설치 시 "출처를 알 수 없는 앱 허용" 및 Play Protect 안내가 1회 표시됩니다.
+            - 민감 권한(카메라·연락처·위치 등) 및 개인정보 수집 코드는 없습니다.
+            - **아이폰(iOS)** 사용자는 웹앱 주소(https://ssk115.github.io/yg1-tool-optimizer/)를 Safari에서 열어 "홈 화면에 추가"로 설치하세요.
+          files: YG1-Tool-Optimizer.apk
+          make_latest: "true"

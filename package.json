@@ -1,0 +1,13 @@
+{
+  "name": "yg1-tool-optimizer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "YG-1 공구 최적화 솔루션 (엔드밀 · 탭) Android APK 빌드 구성",
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  }
+}
