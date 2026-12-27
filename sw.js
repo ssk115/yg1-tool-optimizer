@@ -1,4 +1,4 @@
-const CACHE_NAME = "yg1-tool-optimizer-pwa-v2";
+const CACHE_NAME = "yg1-tool-optimizer-pwa-v3";
 const HUB_URL = "./index.html";
 
 const PRECACHE_ASSETS = [
@@ -6,6 +6,8 @@ const PRECACHE_ASSETS = [
     "./%EC%97%94%EB%93%9C%EB%B0%80%20%EC%B5%9C%EC%A0%81%ED%99%94%20%EC%86%94%EB%A3%A8%EC%85%98.html",
     "./%ED%83%AD%20%EC%B5%9C%EC%A0%81%ED%99%94%20%EC%86%94%EB%A3%A8%EC%85%98.html",
     "./manifest.json",
+    "./sw.js",
+    "./catalog-viewer.js",
     "./icons/icon-192.png",
     "./icons/icon-512.png"
 ];
