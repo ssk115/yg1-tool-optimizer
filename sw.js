@@ -1,4 +1,4 @@
-const CACHE_NAME = "yg1-tool-optimizer-pwa-v3";
+const CACHE_NAME = "yg1-tool-optimizer-pwa-v4";
 const HUB_URL = "./index.html";
 
 const PRECACHE_ASSETS = [

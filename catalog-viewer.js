@@ -10,7 +10,7 @@
         .cv-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(15, 23, 42, 0.88);
+            background: rgba(15, 23, 42, 0.92);
             z-index: 9999;
             display: none;
             flex-direction: column;
@@ -29,7 +29,7 @@
             border-bottom: 1px solid rgba(255,255,255,0.12);
         }
         .cv-title {
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             font-weight: 700;
             color: #f8fafc;
             white-space: nowrap;
@@ -37,67 +37,73 @@
         .cv-controls {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
             flex-wrap: wrap;
         }
         .cv-btn {
             border: 1px solid rgba(255,255,255,0.22);
             background: rgba(255,255,255,0.08);
             color: #fff;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 700;
-            padding: 6px 11px;
+            padding: 6px 10px;
             border-radius: 7px;
             cursor: pointer;
             line-height: 1.2;
         }
         .cv-btn:hover { background: rgba(255,255,255,0.2); }
         .cv-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .cv-btn-zoom { min-width: 52px; font-variant-numeric: tabular-nums; }
         .cv-btn-close { background: #d9232e; border-color: #d9232e; }
         .cv-btn-close:hover { background: #b81b25; }
         .cv-page-input {
-            width: 58px;
+            width: 54px;
             padding: 5px 6px;
             border-radius: 6px;
             border: 1px solid rgba(255,255,255,0.28);
             background: #0f172a;
             color: #fff;
             text-align: center;
-            font-size: 0.84rem;
+            font-size: 0.82rem;
             font-weight: 700;
         }
+        /* Display block (NOT flex center) prevents left-edge clipping when zoomed */
         .cv-body {
             flex: 1;
+            display: block;
             overflow: auto;
-            display: flex;
-            align-items: flex-start;
-            justify-content: center;
-            padding: 14px;
+            padding: 12px;
             position: relative;
+            text-align: center;
+            touch-action: pan-x pan-y;
             -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
         }
         .cv-img {
-            max-width: 100%;
+            display: inline-block;
+            width: 100%;
+            max-width: 900px;
             height: auto;
             background: #fff;
             border-radius: 6px;
             box-shadow: 0 12px 36px rgba(0,0,0,0.45);
-            transform-origin: top center;
-            transition: width 0.15s ease;
+            user-select: none;
+            -webkit-user-drag: none;
         }
         .cv-status {
-            position: absolute;
-            top: 40%;
+            position: fixed;
+            top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            background: rgba(15, 23, 42, 0.92);
-            border: 1px solid rgba(255,255,255,0.18);
+            background: rgba(15, 23, 42, 0.94);
+            border: 1px solid rgba(255,255,255,0.2);
             padding: 16px 22px;
             border-radius: 10px;
             font-size: 0.9rem;
             text-align: center;
             line-height: 1.5;
-            max-width: 90%;
+            max-width: 88%;
+            z-index: 10000;
         }
         .cv-status.hidden { display: none; }
         .cv-foot {
@@ -119,11 +125,12 @@
         <div class="cv-bar">
             <div class="cv-title" id="cv-title">카탈로그 페이지</div>
             <div class="cv-controls">
-                <button type="button" class="cv-btn" id="cv-prev" title="이전 페이지">‹ 이전</button>
+                <button type="button" class="cv-btn" id="cv-prev" title="이전 페이지">‹</button>
                 <input type="number" class="cv-page-input" id="cv-page-input" min="1" aria-label="페이지 번호">
-                <span id="cv-total" style="font-size:0.8rem; color:#cbd5e1;">/ 736</span>
-                <button type="button" class="cv-btn" id="cv-next" title="다음 페이지">다음 ›</button>
+                <span id="cv-total" style="font-size:0.78rem; color:#cbd5e1;">/ 736</span>
+                <button type="button" class="cv-btn" id="cv-next" title="다음 페이지">›</button>
                 <button type="button" class="cv-btn" id="cv-zoom-out" title="축소">−</button>
+                <button type="button" class="cv-btn cv-btn-zoom" id="cv-zoom-pct" title="100%로 복귀">100%</button>
                 <button type="button" class="cv-btn" id="cv-zoom-in" title="확대">+</button>
                 <button type="button" class="cv-btn cv-btn-close" id="cv-close">닫기 ✕</button>
             </div>
@@ -132,7 +139,7 @@
             <div class="cv-status" id="cv-status">페이지 불러오는 중...</div>
             <img class="cv-img" id="cv-img" alt="카탈로그 페이지 이미지">
         </div>
-        <div class="cv-foot" id="cv-foot">모바일에서는 두 손가락 확대 또는 [+] / [−] 버튼을 사용하세요.</div>
+        <div class="cv-foot" id="cv-foot">두 손가락으로 확대/축소 · 두 번 톡(더블탭)으로 200% 확대/복귀</div>
     `;
     document.body.appendChild(modal);
 
@@ -141,6 +148,7 @@
     const elNext = modal.querySelector("#cv-next");
     const elInput = modal.querySelector("#cv-page-input");
     const elTotal = modal.querySelector("#cv-total");
+    const elZoomPct = modal.querySelector("#cv-zoom-pct");
     const elImg = modal.querySelector("#cv-img");
     const elStatus = modal.querySelector("#cv-status");
     const elBody = modal.querySelector("#cv-body");
@@ -149,6 +157,8 @@
     let currentPdf = "yg_end.pdf";
     let currentPage = 1;
     let zoomPct = 100;
+    const MIN_ZOOM = 100;
+    const MAX_ZOOM = 400;
 
     function getBaseUrl() {
         if (location.hostname.endsWith("github.io")) {
@@ -163,13 +173,38 @@
         return `${getBaseUrl()}/${meta.dir}/p${padded}.webp`;
     }
 
-    function applyZoom() {
+    function applyZoom(anchorClientX, anchorClientY) {
+        const prevW = elImg.offsetWidth || elBody.clientWidth || 1;
+        const prevH = elImg.offsetHeight || 1;
+        const bodyRect = elBody.getBoundingClientRect();
+
+        // Point inside scroll content before zoom
+        const cx = (typeof anchorClientX === "number")
+            ? (anchorClientX - bodyRect.left + elBody.scrollLeft)
+            : (elBody.scrollLeft + elBody.clientWidth / 2);
+        const cy = (typeof anchorClientY === "number")
+            ? (anchorClientY - bodyRect.top + elBody.scrollTop)
+            : (elBody.scrollTop + elBody.clientHeight / 2);
+        const rx = cx / prevW;
+        const ry = cy / prevH;
+
+        zoomPct = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, Math.round(zoomPct)));
+        elZoomPct.textContent = `${zoomPct}%`;
+
         if (zoomPct <= 100) {
-            elImg.style.width = "";
-            elImg.style.maxWidth = "100%";
+            elImg.style.width = "100%";
+            elImg.style.maxWidth = "900px";
         } else {
             elImg.style.maxWidth = "none";
             elImg.style.width = `${zoomPct}%`;
+        }
+
+        // Preserve focal point after zoom
+        const newW = elImg.offsetWidth || prevW;
+        const newH = elImg.offsetHeight || prevH;
+        if (typeof anchorClientX === "number") {
+            elBody.scrollLeft = rx * newW - (anchorClientX - bodyRect.left);
+            elBody.scrollTop = ry * newH - (anchorClientY - bodyRect.top);
         }
     }
 
@@ -189,6 +224,9 @@
         elPrev.disabled = currentPage <= 1;
         elNext.disabled = currentPage >= meta.total;
 
+        zoomPct = 100;
+        applyZoom();
+
         elStatus.textContent = "페이지 불러오는 중...";
         elStatus.classList.remove("hidden");
         elImg.style.visibility = "hidden";
@@ -199,7 +237,6 @@
         elImg.onload = () => {
             elStatus.classList.add("hidden");
             elImg.style.visibility = "visible";
-            // Quietly preload neighbor pages
             if (currentPage < meta.total) new Image().src = pageUrl(pdfName, currentPage + 1);
             if (currentPage > 1) new Image().src = pageUrl(pdfName, currentPage - 1);
         };
@@ -209,13 +246,11 @@
             elImg.style.visibility = "hidden";
         };
         elImg.src = src;
-        applyZoom();
 
-        elFoot.textContent = `${meta.label} · 온라인 경량 뷰어 (1장씩 즉시 로드)`;
+        elFoot.textContent = `두 손가락 확대/축소 · 더블탭(200%) · ${meta.label}`;
     }
 
     function openViewer(pdfName, pdfPage) {
-        zoomPct = 100;
         modal.classList.add("open");
         document.body.style.overflow = "hidden";
         showPage(pdfName, pdfPage);
@@ -226,11 +261,63 @@
         document.body.style.overflow = "";
     }
 
+    // Modal-only two-finger pinch zoom & double-tap zoom
+    let pinchStartDist = 0;
+    let pinchStartZoom = 100;
+    let lastTapTime = 0;
+
+    function getTouchDist(t1, t2) {
+        const dx = t1.clientX - t2.clientX;
+        const dy = t1.clientY - t2.clientY;
+        return Math.hypot(dx, dy);
+    }
+
+    elBody.addEventListener("touchstart", e => {
+        if (e.touches.length === 2) {
+            e.preventDefault();
+            pinchStartDist = getTouchDist(e.touches[0], e.touches[1]);
+            pinchStartZoom = zoomPct;
+        }
+    }, { passive: false });
+
+    elBody.addEventListener("touchmove", e => {
+        if (e.touches.length === 2 && pinchStartDist > 0) {
+            e.preventDefault();
+            const dist = getTouchDist(e.touches[0], e.touches[1]);
+            const scale = dist / pinchStartDist;
+            zoomPct = pinchStartZoom * scale;
+            const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+            const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+            applyZoom(midX, midY);
+        }
+    }, { passive: false });
+
+    elBody.addEventListener("touchend", e => {
+        if (e.touches.length < 2) {
+            pinchStartDist = 0;
+        }
+        // Double-tap zoom toggle on the catalog image only
+        if (e.touches.length === 0 && e.changedTouches.length === 1 && e.target === elImg) {
+            const now = Date.now();
+            if (now - lastTapTime < 300) {
+                e.preventDefault();
+                const touch = e.changedTouches[0];
+                zoomPct = zoomPct > 110 ? 100 : 200;
+                applyZoom(touch.clientX, touch.clientY);
+                lastTapTime = 0;
+            } else {
+                lastTapTime = now;
+            }
+        }
+    }, { passive: false });
+
+    // Button controls
     elPrev.addEventListener("click", () => showPage(currentPdf, currentPage - 1));
     elNext.addEventListener("click", () => showPage(currentPdf, currentPage + 1));
     elInput.addEventListener("change", () => showPage(currentPdf, Number(elInput.value)));
-    modal.querySelector("#cv-zoom-in").addEventListener("click", () => { zoomPct = Math.min(250, zoomPct + 35); applyZoom(); });
-    modal.querySelector("#cv-zoom-out").addEventListener("click", () => { zoomPct = Math.max(100, zoomPct - 35); applyZoom(); });
+    modal.querySelector("#cv-zoom-in").addEventListener("click", () => { zoomPct += 50; applyZoom(); });
+    modal.querySelector("#cv-zoom-out").addEventListener("click", () => { zoomPct -= 50; applyZoom(); });
+    elZoomPct.addEventListener("click", () => { zoomPct = 100; applyZoom(); elBody.scrollLeft = 0; elBody.scrollTop = 0; });
     modal.querySelector("#cv-close").addEventListener("click", closeViewer);
     modal.addEventListener("click", e => { if (e.target === modal) closeViewer(); });
 
