@@ -1,0 +1,71 @@
+name: Build Windows EXE
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'desktop_app.py'
+      - 'index.html'
+      - '엔드밀 최적화 솔루션.html'
+      - '탭 최적화 솔루션.html'
+      - 'catalog-viewer.js'
+      - 'icons/**'
+      - 'tool_images/**'
+      - 'tap_images/**'
+      - '.github/workflows/build-windows-exe.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-exe:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install build dependencies
+        run: python -m pip install --upgrade pip pywebview pyinstaller pillow
+
+      - name: Prepare web assets and ICO icon
+        shell: pwsh
+        run: |
+          if (Test-Path www) { Remove-Item -Recurse -Force www }
+          New-Item -ItemType Directory -Path www | Out-Null
+          Copy-Item "index.html", "엔드밀 최적화 솔루션.html", "탭 최적화 솔루션.html", "manifest.json", "sw.js", "catalog-viewer.js" -Destination www/
+          Copy-Item -Recurse "icons", "tool_images", "tap_images" -Destination www/
+          python -c "from PIL import Image; img = Image.open('icons/icon-512.png').convert('RGBA'); img.save('yg1_icon.ico', format='ICO', sizes=[(16,16),(32,32),(48,48),(64,64),(128,128),(256,256)])"
+
+      - name: Build single-file Windows EXE
+        run: >
+          pyinstaller --noconfirm --clean --onefile --noconsole
+          --icon=yg1_icon.ico
+          --name YG1-Tool-Optimizer
+          --add-data "www;www"
+          desktop_app.py
+
+      - name: Prepare EXE output
+        shell: pwsh
+        run: |
+          Copy-Item "dist\YG1-Tool-Optimizer.exe" "YG1-Tool-Optimizer.exe" -Force
+          Get-Item "YG1-Tool-Optimizer.exe" | Select-Object Name, Length
+
+      - name: Upload EXE as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: YG1-Tool-Optimizer-EXE
+          path: YG1-Tool-Optimizer.exe
+          retention-days: 30
+
+      - name: Publish EXE to GitHub Release (latest)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          files: YG1-Tool-Optimizer.exe
+          make_latest: "true"
